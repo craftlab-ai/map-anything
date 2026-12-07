@@ -11,6 +11,13 @@ use tiny_http::{Header, Method, Response, Server, StatusCode};
 use wry::WebViewBuilder;
 
 fn resolve_workspace_root() -> PathBuf {
+    if let Ok(exe) = std::env::current_exe() {
+        if let Some(exe_dir) = exe.parent() {
+            if exe_dir.join("app").join("index.html").exists() {
+                return exe_dir.to_path_buf();
+            }
+        }
+    }
     let cwd = std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."));
     if cwd.join("app").join("index.html").exists() {
         return cwd;

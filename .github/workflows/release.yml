@@ -1,0 +1,28 @@
+name: Release Desktop (Rust)
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --release --manifest-path desktop/Cargo.toml
+      - name: Package Windows Zip
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path release-pkg -Force | Out-Null
+          Copy-Item desktop/target/release/map-anything-desktop.exe release-pkg/
+          Copy-Item app release-pkg/app -Recurse
+          Copy-Item maps release-pkg/maps -Recurse
+          Compress-Archive -Path release-pkg/* -DestinationPath map-anything-desktop-windows-x64.zip -Force
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: map-anything-desktop-windows-x64.zip

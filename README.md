@@ -5,6 +5,7 @@
 <p><strong>Aprenda qualquer coisa explorando mapas vivos — na Web e no Desktop (Rust).</strong></p>
 
 [![Live Web](https://img.shields.io/badge/Web-Abrir%20Ao%20Vivo-2563EB?style=flat&logo=googlechrome&logoColor=white)](https://marlon-agents.github.io/map-anything/)
+[![Download Desktop](https://img.shields.io/badge/Desktop-Baixar%20Windows%20(.zip)-EA580C?style=flat&logo=rust&logoColor=white)](https://github.com/marlon-agents/map-anything/releases/latest/download/map-anything-desktop-windows-x64.zip)
 [![Verify Maps](https://img.shields.io/github/actions/workflow/status/marlon-agents/map-anything/verify.yml?style=flat&logo=githubactions&logoColor=white&label=Verify%20Maps)](https://github.com/marlon-agents/map-anything/actions/workflows/verify.yml)
 [![Deploy Pages](https://img.shields.io/github/actions/workflow/status/marlon-agents/map-anything/pages.yml?style=flat&logo=githubpages&logoColor=white&label=Web%20Deploy)](https://github.com/marlon-agents/map-anything/actions/workflows/pages.yml)
 [![Rust Desktop](https://img.shields.io/badge/Desktop-Rust%20%28tao%20%2B%20wry%29-EA580C?style=flat&logo=rust&logoColor=white)](#-versão-desktop-em-rust-offline)
@@ -86,6 +87,8 @@ node scripts/build-web.mjs
 ```
 
 ### 🦀 Versão Desktop em Rust (Offline)
+* **Download direto (Windows x64):** **[Baixar map-anything-desktop-windows-x64.zip](https://github.com/marlon-agents/map-anything/releases/latest/download/map-anything-desktop-windows-x64.zip)** *(extraia o `.zip` e dê dois cliques em `map-anything-desktop.exe`)* — veja também todas as versões em **[Releases](https://github.com/marlon-agents/map-anything/releases)**.
+* **Ou compilar do código-fonte:**
 ```bash
 cd desktop
 cargo run --release
