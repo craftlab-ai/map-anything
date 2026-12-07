@@ -25,7 +25,9 @@ map-anything/
 
 ## Como rodar
 
-### Versão Web (local)
+### Versão Web (Online e Local)
+* **Online (GitHub Pages):** https://marlon-agents.github.io/map-anything/
+
 ```bash
 node core/verify.mjs
 node core/serve.mjs

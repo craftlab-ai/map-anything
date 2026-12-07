@@ -26,12 +26,44 @@ function loadMaps() {
     .map((file) => JSON.parse(fs.readFileSync(file, 'utf8')));
 }
 
+function readBody(req) {
+  return new Promise((resolve, reject) => {
+    let body = '';
+    req.on('data', (chunk) => {
+      body += chunk;
+      if (body.length > 1_000_000) reject(new Error('Payload too large'));
+    });
+    req.on('end', () => resolve(body));
+    req.on('error', reject);
+  });
+}
+
 function startEmbeddedServer() {
-  const server = http.createServer((req, res) => {
+  const server = http.createServer(async (req, res) => {
     const pathname = decodeURIComponent(new URL(req.url || '/', 'http://127.0.0.1').pathname);
-    if (pathname === '/api/maps') {
+    if (pathname === '/api/maps' && req.method === 'GET') {
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
       res.end(JSON.stringify({ maps: loadMaps() }));
+      return;
+    }
+
+    if (pathname === '/api/maps' && req.method === 'POST') {
+      try {
+        const data = JSON.parse(await readBody(req));
+        if (!data.id || !/^[a-z0-9-]+$/.test(data.id) || !Array.isArray(data.nodes)) {
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ error: 'Invalid map payload' }));
+          return;
+        }
+        const targetDir = path.join(mapsDir, data.id);
+        fs.mkdirSync(targetDir, { recursive: true });
+        fs.writeFileSync(path.join(targetDir, 'map.json'), JSON.stringify(data, null, 2), 'utf8');
+        res.writeHead(201, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ saved: data.id }));
+      } catch (err) {
+        res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ error: err.message }));
+      }
       return;
     }
 
