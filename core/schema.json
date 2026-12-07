@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Map-Anything Map Schema",
+  "type": "object",
+  "required": ["id", "title", "subtitle", "category", "language", "nodes"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "title": { "type": "string", "minLength": 3 },
+    "subtitle": { "type": "string", "minLength": 5 },
+    "category": { "type": "string" },
+    "language": { "type": "string" },
+    "estimatedMinutes": { "type": "number", "minimum": 1 },
+    "nodes": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "summary", "requires", "position", "levels", "checkpoint"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "title": { "type": "string", "minLength": 2 },
+          "summary": { "type": "string", "minLength": 5 },
+          "minutes": { "type": "number", "minimum": 1 },
+          "requires": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "position": {
+            "type": "object",
+            "required": ["col", "row"],
+            "properties": {
+              "col": { "type": "integer", "minimum": 0 },
+              "row": { "type": "integer", "minimum": 0 }
+            }
+          },
+          "levels": {
+            "type": "object",
+            "required": ["intuition", "analogy", "practice", "deep"],
+            "properties": {
+              "intuition": { "type": "string", "minLength": 10 },
+              "analogy": { "type": "string", "minLength": 10 },
+              "practice": { "type": "string", "minLength": 10 },
+              "deep": { "type": "string", "minLength": 10 }
+            }
+          },
+          "widget": { "type": "object" },
+          "checkpoint": {
+            "type": "object",
+            "required": ["scenario", "options", "answer", "explanation"],
+            "properties": {
+              "scenario": { "type": "string", "minLength": 10 },
+              "options": {
+                "type": "array",
+                "minItems": 2,
+                "items": { "type": "string" }
+              },
+              "answer": { "type": "integer", "minimum": 0 },
+              "explanation": { "type": "string", "minLength": 10 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

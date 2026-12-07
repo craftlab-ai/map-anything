@@ -1,0 +1,20 @@
+{
+  "name": "map-anything",
+  "version": "0.1.0",
+  "description": "Aprenda qualquer coisa explorando mapas vivos e interativos.",
+  "type": "module",
+  "scripts": {
+    "start": "node core/serve.mjs",
+    "verify": "node core/verify.mjs",
+    "build:web": "node scripts/build-web.mjs"
+  },
+  "keywords": [
+    "learning",
+    "skill-tree",
+    "knowledge-map",
+    "interactive-learning",
+    "ai-agents",
+    "education"
+  ],
+  "license": "MIT"
+}
