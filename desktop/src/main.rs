@@ -11,23 +11,42 @@ use tiny_http::{Header, Method, Response, Server, StatusCode};
 use wry::WebViewBuilder;
 
 fn resolve_workspace_root() -> PathBuf {
+    let mut candidates = Vec::new();
     if let Ok(exe) = std::env::current_exe() {
         if let Some(exe_dir) = exe.parent() {
-            if exe_dir.join("app").join("index.html").exists() {
-                return exe_dir.to_path_buf();
+            for anc in exe_dir.ancestors() {
+                candidates.push(anc.to_path_buf());
             }
         }
     }
-    let cwd = std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."));
-    if cwd.join("app").join("index.html").exists() {
-        return cwd;
-    }
-    if let Some(parent) = cwd.parent() {
-        if parent.join("app").join("index.html").exists() {
-            return parent.to_path_buf();
+    if let Ok(cwd) = std::env::current_dir() {
+        for anc in cwd.ancestors() {
+            candidates.push(anc.to_path_buf());
         }
     }
-    cwd
+    for dir in &candidates {
+        if dir.join("app").join("index.html").exists() && dir.join("maps").exists() {
+            return dir.clone();
+        }
+    }
+    for dir in &candidates {
+        if dir.join("maps").exists() {
+            return dir.clone();
+        }
+    }
+    std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."))
+}
+
+fn embedded_app_file(rel: &str) -> Option<(&'static str, &'static str)> {
+    match rel {
+        "index.html" => Some((include_str!("../../app/index.html"), "text/html; charset=utf-8")),
+        "styles.css" => Some((include_str!("../../app/styles.css"), "text/css; charset=utf-8")),
+        "app.js" => Some((include_str!("../../app/app.js"), "application/javascript; charset=utf-8")),
+        "graph-renderer.js" => Some((include_str!("../../app/graph-renderer.js"), "application/javascript; charset=utf-8")),
+        "widgets.js" => Some((include_str!("../../app/widgets.js"), "application/javascript; charset=utf-8")),
+        "creator.js" => Some((include_str!("../../app/creator.js"), "application/javascript; charset=utf-8")),
+        _ => None,
+    }
 }
 
 fn load_all_maps(maps_dir: &Path) -> Vec<Value> {
@@ -126,6 +145,11 @@ fn spawn_local_server(root: PathBuf) -> u16 {
                     let _ = req.respond(Response::from_data(bytes).with_header(header));
                     continue;
                 }
+            }
+            if let Some((content, mime)) = embedded_app_file(rel) {
+                let header = Header::from_bytes(&b"Content-Type"[..], mime.as_bytes()).unwrap();
+                let _ = req.respond(Response::from_string(content).with_header(header));
+                continue;
             }
             let _ = req.respond(Response::from_string("Not found").with_status_code(StatusCode(404)));
         }
