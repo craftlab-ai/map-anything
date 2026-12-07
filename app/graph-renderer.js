@@ -1,7 +1,7 @@
 const COL_GAP = 290;
-const ROW_GAP = 165;
+const ROW_GAP = 154;
 const NODE_W = 220;
-const NODE_H = 112;
+const NODE_H = 120;
 const PADDING = 60;
 
 export class GraphRenderer {
@@ -47,7 +47,7 @@ export class GraphRenderer {
   }
 
   setZoom(nextScale) {
-    this.scale = Math.min(1.6, Math.max(0.55, nextScale));
+    this.scale = Math.min(1.6, Math.max(0.25, nextScale));
     this.applyTransform();
   }
 
@@ -65,7 +65,7 @@ export class GraphRenderer {
     const rect = this.viewport.getBoundingClientRect();
     const scaleX = (rect.width - 30) / totalW;
     const scaleY = (rect.height - 30) / totalH;
-    this.scale = Math.min(1.05, Math.max(0.6, Math.min(scaleX, scaleY)));
+    this.scale = Math.min(1.05, Math.max(0.28, Math.min(scaleX, scaleY)));
     this.tx = Math.max(16, (rect.width - totalW * this.scale) / 2);
     this.ty = Math.max(16, (rect.height - totalH * this.scale) / 2);
     this.applyTransform();

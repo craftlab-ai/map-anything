@@ -97,11 +97,11 @@ function convertTreeToMap(tree) {
   const rootTitle = String(tree.title || 'Novo Mapa').trim();
   const mapId = slugify(rootTitle) || 'mapa-personalizado';
   const nodes = [];
-  const rowCounterByCol = new Map();
   const usedIds = new Set();
+  let nextLeafRow = 0;
 
   function uniqueId(title, fallbackIndex) {
-    let base = slugify(title) || `etapa-${fallbackIndex}`;
+    const base = slugify(title) || `etapa-${fallbackIndex}`;
     let candidate = base;
     let suffix = 2;
     while (usedIds.has(candidate)) {
@@ -114,34 +114,35 @@ function convertTreeToMap(tree) {
   function walk(item, depth, parentId) {
     const title = String(item.title || `Etapa ${nodes.length + 1}`).trim();
     const id = uniqueId(title, nodes.length + 1);
-    const col = depth;
-    const row = rowCounterByCol.get(col) || 0;
-    rowCounterByCol.set(col, row + 1);
+    const children = Array.isArray(item.children) ? item.children : [];
 
-    const childTitles = Array.isArray(item.children)
-      ? item.children.map((c) => c.title).filter(Boolean)
-      : [];
-
+    const childTitles = children.map((c) => c.title).filter(Boolean);
     const summary = childTitles.length
       ? `Abrange: ${childTitles.slice(0, 3).join(', ')}${childTitles.length > 3 ? '...' : ''}`
       : `Tópico essencial dentro de ${rootTitle}.`;
 
+    const index = nodes.length;
     nodes.push({
       id,
       title,
       summary,
       minutes: 2,
       requires: parentId ? [parentId] : [],
-      position: { col, row },
+      position: { col: depth, row: 0 },
       levels: defaultLevels(title, rootTitle),
       checkpoint: defaultCheckpoint(title)
     });
 
-    if (Array.isArray(item.children)) {
-      for (const child of item.children) {
-        walk(child, depth + 1, id);
-      }
+    if (children.length === 0) {
+      nodes[index].position.row = nextLeafRow++;
+      return nodes[index].position.row;
     }
+
+    const childRows = children.map((child) => walk(child, depth + 1, id));
+    const minRow = Math.min(...childRows);
+    const maxRow = Math.max(...childRows);
+    nodes[index].position.row = Math.round((minRow + maxRow) / 2);
+    return nodes[index].position.row;
   }
 
   walk(tree, 0, null);

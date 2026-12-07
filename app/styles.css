@@ -306,15 +306,19 @@ select {
 .map-node {
   position: absolute;
   width: 220px;
+  height: 120px;
+  overflow: hidden;
   background: var(--surface);
   border: 2px solid var(--border);
   border-radius: var(--radius);
-  padding: 12px 14px;
+  padding: 11px 13px;
   cursor: pointer;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
   transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   text-align: left;
   user-select: none;
+  display: flex;
+  flex-direction: column;
 }
 
 .map-node:hover {
@@ -377,16 +381,24 @@ select {
 
 .node-title {
   margin: 0 0 4px;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .node-summary {
   margin: 0;
-  font-size: 12px;
-  line-height: 1.4;
+  font-size: 11.5px;
+  line-height: 1.35;
   color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .zoom-toolbar {
