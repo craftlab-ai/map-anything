@@ -28,7 +28,7 @@
       <strong>Programming Logic from Scratch</strong> — live code simulator &amp; prerequisite skill tree.
     </td>
     <td width="50%" valign="top">
-      <img src="assets/preview-portuguese.png" alt="Clear Writing Map" width="100%" /><br/>
+      <img src="assets/preview-writing.png" alt="Clear Writing Map" width="100%" /><br/>
       <strong>Interactive Writing Lab</strong> — hands-on comma lab, logic checks &amp; text trimmer.
     </td>
   </tr>
