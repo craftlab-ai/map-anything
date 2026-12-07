@@ -51,6 +51,10 @@ Em vez de listas estáticas ou paredes de texto, o **Map-Anything** transforma q
 | :--- | :--- | :---: |
 | [`logica-programacao`](maps/logica-programacao/map.json) | Tecnologia & Programação | 6 |
 | [`pt-sem-decoreba`](maps/pt-sem-decoreba/map.json) | Comunicação & Escrita | 6 |
+| [`uso-da-virgula`](maps/uso-da-virgula/map.json) | Comunicação & Escrita | 6 |
+| [`sql-na-pratica`](maps/sql-na-pratica/map.json) | Dados & Engenharia | 5 |
+| [`git-github`](maps/git-github/map.json) | Tecnologia & Programação | 5 |
+| [`financas-pessoais`](maps/financas-pessoais/map.json) | Finanças & Vida Adulta | 5 |
 | [`fraude-bancaria`](maps/fraude-bancaria/map.json) | Dados, IA & Bancos | 5 |
 
 ---

@@ -67,6 +67,10 @@ fn load_all_maps(maps_dir: &Path) -> Vec<Value> {
         for raw in [
             include_str!("../../maps/logica-programacao/map.json"),
             include_str!("../../maps/pt-sem-decoreba/map.json"),
+            include_str!("../../maps/uso-da-virgula/map.json"),
+            include_str!("../../maps/sql-na-pratica/map.json"),
+            include_str!("../../maps/git-github/map.json"),
+            include_str!("../../maps/financas-pessoais/map.json"),
             include_str!("../../maps/fraude-bancaria/map.json"),
         ] {
             if let Ok(val) = serde_json::from_str::<Value>(raw) {

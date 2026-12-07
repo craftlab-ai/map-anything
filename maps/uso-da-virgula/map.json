@@ -1,0 +1,177 @@
+{
+  "id": "uso-da-virgula",
+  "title": "Uso da Vírgula por Completo",
+  "subtitle": "Domine todos os usos reais da vírgula — do que é proibido até textos complexos, sem decoreba.",
+  "category": "Comunicação & Escrita",
+  "language": "pt-BR",
+  "estimatedMinutes": 15,
+  "nodes": [
+    {
+      "id": "regra-proibida",
+      "title": "1. Onde NUNCA usar vírgula",
+      "summary": "Sujeito, verbo e complemento direto nunca se separam por uma única vírgula.",
+      "minutes": 2,
+      "requires": [],
+      "position": { "col": 0, "row": 1 },
+      "levels": {
+        "intuition": "Antes de aprender onde colocar, aprenda onde é PROIBIDO: nunca coloque uma vírgula separando QUEM FAZ do VERBO, nem o VERBO do seu COMPLEMENTO.",
+        "analogy": "É como cortar um fio de energia no meio da tomada: a frase perde a ligação direta entre quem age e a ação.",
+        "practice": "Mesmo quando o sujeito tem 15 palavras, não vai vírgula antes do verbo!",
+        "deep": "A única exceção é quando você insere uma explicação no meio — mas aí são DUAS vírgulas (uma abrindo e outra fechando), nunca uma só."
+      },
+      "widget": {
+        "type": "text-trimmer",
+        "title": "Achando o bloco indivisível",
+        "instruction": "Clique no trecho do meio para ver que 'O gerente' e 'aprovou' pertencem ao mesmo bloco sem vírgula:",
+        "segments": [
+          { "text": "O gerente da agência central", "bloat": false },
+          { "text": "responsável pelas contas corporativas", "bloat": true },
+          { "text": "aprovou o limite.", "bloat": false }
+        ],
+        "cleanNote": "Sem o trecho intercalado fica: 'O gerente da agência central aprovou o limite.' — zero vírgula entre sujeito e verbo!"
+      },
+      "checkpoint": {
+        "scenario": "Qual frase está pontuada corretamente?",
+        "options": [
+          "Os relatórios financeiros do trimestre, foram entregues hoje.",
+          "Os relatórios financeiros do trimestre foram entregues hoje.",
+          "Os relatórios financeiros, do trimestre foram entregues hoje."
+        ],
+        "answer": 1,
+        "explanation": "Não se separa sujeito ('Os relatórios financeiros do trimestre') do verbo ('foram entregues')."
+      }
+    },
+    {
+      "id": "listas-e-e",
+      "title": "2. Listas e o segredo do 'e'",
+      "summary": "Quando separar itens e quando vai vírgula antes da palavra 'e'.",
+      "minutes": 3,
+      "requires": ["regra-proibida"],
+      "position": { "col": 1, "row": 0 },
+      "levels": {
+        "intuition": "Em listas, usamos vírgula entre os itens: 'comprei pão, leite, café e queijo'.\n\nNormalmente NÃO vai vírgula antes do 'e' — exceto quando a parte depois do 'e' tem OUTRO sujeito (outra pessoa fazendo a ação).",
+        "analogy": "Se a mesma pessoa faz tudo, o 'e' liga direto. Se entra uma nova pessoa na cena, a vírgula avisa a troca.",
+        "practice": "Compare: 'Maria entrou e sentou' (mesma pessoa = sem vírgula) vs. 'Maria entrou, e João saiu' (pessoas diferentes = com vírgula).",
+        "deep": "Também vai vírgula antes do 'e' quando ele tem sentido de 'mas' (adversativo), ex: 'Estudou muito, e não passou'."
+      },
+      "checkpoint": {
+        "scenario": "Em qual frase a vírgula antes do 'e' está correta?",
+        "options": [
+          "O sistema travou, e reiniciou sozinho.",
+          "O time de dados entregou o painel, e a diretoria aprovou o orçamento.",
+          "Compramos arroz, feijão, e macarrão."
+        ],
+        "answer": 1,
+        "explanation": "'O time' fez a primeira ação e 'a diretoria' fez a segunda — sujeitos diferentes pedem vírgula antes do 'e'."
+      }
+    },
+    {
+      "id": "vocativo-aposto",
+      "title": "3. Chamando alguém e explicações",
+      "summary": "Vocativo ('Oi, Ana') e aposto explicativo entre duas vírgulas.",
+      "minutes": 2,
+      "requires": ["regra-proibida"],
+      "position": { "col": 1, "row": 2 },
+      "levels": {
+        "intuition": "1) Sempre que você chama alguém pelo nome ou cargo (vocativo), isole com vírgula: 'Bom dia, Carlos'.\n2) Sempre que você abre um parêntese explicativo no meio da frase (aposto), use DUAS vírgulas: 'Brasília, a capital do país, fica no Planalto Central'.",
+        "analogy": "As duas vírgulas funcionam exatamente como parênteses: se você apagar o que está entre elas, a frase continua fazendo sentido perfeito.",
+        "practice": "Erro super comum no WhatsApp: escrever 'Obrigado João' sem vírgula.",
+        "deep": "Se a explicação for essencial para restringir quem é (oração restritiva), não usa vírgula: 'Os alunos que estudaram passaram'."
+      },
+      "widget": {
+        "type": "comma-toggle",
+        "title": "Vamos comer, crianças!",
+        "instruction": "Clique no espaço antes de 'crianças' e veja como a vírgula salva vidas:",
+        "words": ["Vamos", "comer", "crianças"],
+        "initialActive": [],
+        "meanings": {
+          "": "Sem vírgula: parece que as crianças são o prato principal!",
+          "1": "Com vírgula ('Vamos comer, crianças'): agora você está CHAMANDO as crianças para comer!"
+        },
+        "fallbackMeaning": "Teste colocar a vírgula apenas antes de 'crianças'."
+      },
+      "checkpoint": {
+        "scenario": "Qual frase usa corretamente a explicação no meio da frase?",
+        "options": [
+          "Python, uma linguagem muito popular é usado em Ciência de Dados.",
+          "Python uma linguagem muito popular, é usado em Ciência de Dados.",
+          "Python, uma linguagem muito popular, é usado em Ciência de Dados."
+        ],
+        "answer": 2,
+        "explanation": "A explicação 'uma linguagem muito popular' precisa de vírgula na entrada e na saída."
+      }
+    },
+    {
+      "id": "ordem-invertida",
+      "title": "4. Frase fora da ordem direta",
+      "summary": "Quando você puxa tempo, lugar ou condição para o começo da frase.",
+      "minutes": 3,
+      "requires": ["listas-e-e", "vocativo-aposto"],
+      "position": { "col": 2, "row": 0 },
+      "levels": {
+        "intuition": "A ordem natural é: [Quem] + [Faz] + [Onde/Quando].\n\nQuando você puxa o 'Quando', o 'Onde' ou uma condição ('Se chover') para a frente da frase, coloque vírgula depois dele.",
+        "analogy": "Você colocou o cenário antes da cena principal — a vírgula marca onde termina o cenário e começa a ação.",
+        "practice": "Exemplos: 'Na semana passada, lançamos o app.' / 'Se precisar de ajuda, me avise.'",
+        "deep": "Quando o advérbio deslocado é bem curtinho (1 ou 2 palavras, como 'Hoje fui cedo'), a vírgula é facultativa; se for longo, é obrigatória."
+      },
+      "checkpoint": {
+        "scenario": "Qual pontuação está melhor para abrir um e-mail?",
+        "options": [
+          "Durante a reunião de ontem à tarde decidimos adiar o prazo.",
+          "Durante a reunião de ontem à tarde, decidimos adiar o prazo.",
+          "Durante a reunião, de ontem à tarde decidimos adiar o prazo."
+        ],
+        "answer": 1,
+        "explanation": "'Durante a reunião de ontem à tarde' é um bloco longo de tempo deslocado para o início — pede vírgula logo depois."
+      }
+    },
+    {
+      "id": "conectivos-virada",
+      "title": "5. Conectivos de virada e explicação",
+      "summary": "Vírgula com 'mas', 'porém', 'entretanto', 'portanto', 'ou seja'.",
+      "minutes": 3,
+      "requires": ["listas-e-e", "vocativo-aposto"],
+      "position": { "col": 2, "row": 2 },
+      "levels": {
+        "intuition": "Palavras que viram a direção da frase ('mas', 'porém', 'contudo', 'entretanto') levam vírgula ANTES delas.\n\nJá 'portanto', 'porém' e 'entretanto', quando vão no MEIO da frase, ficam entre duas vírgulas.",
+        "analogy": "É a seta indicando que o argumento vai fazer uma curva.",
+        "practice": "Atenção: 'mas' só leva vírgula antes ('Fui, mas voltei'), nunca depois ('Fui, mas, voltei' está errado!).",
+        "deep": "Expressões explicativas como 'ou seja', 'isto é', 'por exemplo' e 'a saber' ficam sempre isoladas por vírgulas."
+      },
+      "checkpoint": {
+        "scenario": "Escolha a frase 100% correta:",
+        "options": [
+          "O projeto é ótimo mas, custa caro.",
+          "O projeto é ótimo, mas custa caro.",
+          "O projeto é ótimo, mas, custa caro."
+        ],
+        "answer": 1,
+        "explanation": "A vírgula vai sempre ANTES do 'mas', nunca depois dele."
+      }
+    },
+    {
+      "id": "revisao-final-virgula",
+      "title": "6. Revisão final em texto real",
+      "summary": "Junte todas as regras para pontuar um parágrafo real sem dúvida.",
+      "minutes": 2,
+      "requires": ["ordem-invertida", "conectivos-virada"],
+      "position": { "col": 3, "row": 1 },
+      "levels": {
+        "intuition": "Na hora de revisar um texto real, passe o olho checando 4 perguntas: (1) separei sujeito de verbo? (2) isolei vocativo/explicação dos dois lados? (3) marquei o tempo deslocado no início? (4) coloquei vírgula antes do 'mas'?",
+        "analogy": "É o checklist pré-voo antes de apertar 'Enviar'.",
+        "practice": "Leia em voz alta só para conferir clareza, mas decida a vírgula pela estrutura da frase.",
+        "deep": "Se uma frase ficou cheia de vírgulas e difícil de seguir, muitas vezes o melhor conserto é quebrar em duas frases curtas com ponto final."
+      },
+      "checkpoint": {
+        "scenario": "Qual parágrafo está pontuado perfeitamente?",
+        "options": [
+          "Prezada Ana, na segunda-feira, o relatório de vendas, que estava pendente, foi aprovado, mas o pagamento sairá amanhã.",
+          "Prezada Ana na segunda-feira o relatório de vendas que estava pendente foi aprovado mas o pagamento sairá amanhã.",
+          "Prezada Ana, na segunda-feira, o relatório de vendas que estava pendente, foi aprovado, mas, o pagamento sairá amanhã."
+        ],
+        "answer": 0,
+        "explanation": "Vocativo ('Prezada Ana,'), tempo deslocado ('na segunda-feira,'), explicação entre duas vírgulas (', que estava pendente,') e vírgula antes do ', mas'."
+      }
+    }
+  ]
+}

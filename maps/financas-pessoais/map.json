@@ -1,0 +1,145 @@
+{
+  "id": "financas-pessoais",
+  "title": "Finanças Pessoais & Reserva",
+  "subtitle": "Organize fluxo de caixa, saia das dívidas, monte reserva de emergência e entenda juros compostos.",
+  "category": "Finanças & Vida Adulta",
+  "language": "pt-BR",
+  "estimatedMinutes": 12,
+  "nodes": [
+    {
+      "id": "fluxo-caixa",
+      "title": "1. Fluxo de caixa real",
+      "summary": "Enxergue para onde o dinheiro vai antes de tentar investir.",
+      "minutes": 2,
+      "requires": [],
+      "position": { "col": 0, "row": 1 },
+      "levels": {
+        "intuition": "Não importa quanto você ganha se todo aumento de salário vira aumento de gasto fixo.\n\nO primeiro passo é separar seus gastos em: Essenciais, Estilo de vida e Futuro (poupança/dívidas).",
+        "analogy": "Tentar investir sem controlar fluxo de caixa é como encher um balde furado sem olhar onde está o furo.",
+        "practice": "Não precisa anotar cada bala: olhe os 3 maiores vilões do extrato do último mês (geralmente moradia, delivery/lazer e parcelas).",
+        "deep": "Parcelamentos longos no cartão comprometem o orçamento dos próximos meses antes mesmo de o salário cair."
+      },
+      "checkpoint": {
+        "scenario": "Qual é a primeira ação prática para quem nunca sobra nada no fim do mês?",
+        "options": [
+          "Comprar ações arriscadas para tentar dobrar o dinheiro rápido.",
+          "Mapear gastos fixos e parcelas dos últimos 30 dias para achar onde o dinheiro vaza.",
+          "Abrir 5 contas digitais diferentes."
+        ],
+        "answer": 1,
+        "explanation": "Sem diagnóstico de fluxo de caixa e parcelas, qualquer plano financeiro falha."
+      }
+    },
+    {
+      "id": "juros-compostos",
+      "title": "2. Juros compostos (a favor vs. contra)",
+      "summary": "Entenda a bola de neve que enriquece quem investe e quebra quem atrasa o cartão.",
+      "minutes": 2,
+      "requires": ["fluxo-caixa"],
+      "position": { "col": 1, "row": 0 },
+      "levels": {
+        "intuition": "Juros compostos são juros sobre juros. No cartão de crédito ou cheque especial, a bola de neve cresce contra você em velocidade absurda.\n\nNos investimentos, ela trabalha a seu favor ao longo dos anos.",
+        "analogy": "É uma bola de neve descendo a montanha: no começo parece pequena, depois fica gigante muito rápido.",
+        "practice": "Regra de ouro: se você tem dívida cara (cartão/cheque especial), quitar a dívida rende mais do que qualquer investimento seguro.",
+        "deep": "A taxa real de um investimento é o rendimento descontado da inflação e do Imposto de Renda."
+      },
+      "checkpoint": {
+        "scenario": "Você tem R$ 3.000 guardados e uma dívida no rotativo do cartão cobrando 12% ao mês. O que faz mais sentido?",
+        "options": [
+          "Deixar os R$ 3.000 rendendo 1% ao mês e pagar só o mínimo do cartão.",
+          "Usar o dinheiro para negociar e quitar a dívida do cartão imediatamente.",
+          "Esperar a dívida dobrar para negociar."
+        ],
+        "answer": 1,
+        "explanation": "Nenhum investimento seguro rende 12% ao mês — quitar dívida cara é o melhor retorno garantido."
+      }
+    },
+    {
+      "id": "reserva-emergencia",
+      "title": "3. Reserva de emergência",
+      "summary": "O colchão que impede um imprevisto de virar dívida.",
+      "minutes": 3,
+      "requires": ["fluxo-caixa"],
+      "position": { "col": 1, "row": 2 },
+      "levels": {
+        "intuition": "Reserva de emergência não é para ficar rico — é para dormir tranquilo quando o carro quebra, surge um gasto médico ou muda o emprego.\n\nO ideal são de 3 a 6 meses do seu custo de vida essencial.",
+        "analogy": "É o airbag do carro: você não dirige esperando bater, mas se acontecer um imprevisto, ele evita o estrago grave.",
+        "practice": "Reserva precisa de **liquidez diária** (poder sacar hoje) e **segurança** (Tesouro Selic ou CDB 100% CDI de banco sólido) — nunca ações ou cripto.",
+        "deep": "Quem tem renda variável (autônomo/PJ) deve mirar mais perto de 6 a 12 meses de custo essencial."
+      },
+      "widget": {
+        "type": "tradeoff-slider",
+        "title": "Onde deixar a reserva?",
+        "instruction": "Compare liquidez/segurança vs. busca por retorno alto na reserva:",
+        "sliderLabel": "Nível de risco aceito na reserva",
+        "min": 5,
+        "max": 95,
+        "initial": 15,
+        "metricA": "Chance de perder dinheiro na hora do saque",
+        "metricB": "Segurança e disponibilidade imediata",
+        "invertA": false,
+        "invertB": true,
+        "lowText": "Ideal para reserva! Tesouro Selic / CDB liquidez diária 100% CDI: saca quando precisar sem susto.",
+        "midText": "Atenção: ativos com carência ou oscilação podem estar em baixa bem no dia da emergência.",
+        "highText": "Perigo! Reserva em renda variável ou sem liquidez pode obrigar você a vender no prejuízo."
+      },
+      "checkpoint": {
+        "scenario": "Qual característica é OBRIGATÓRIA para o dinheiro da reserva de emergência?",
+        "options": [
+          "Alta volatilidade com chance de dobrar em 1 mês.",
+          "Liquidez imediata (resgate rápido) e baixo risco de perda.",
+          "Ficar travado por 5 anos sem poder sacar."
+        ],
+        "answer": 1,
+        "explanation": "Emergência não marca hora: o dinheiro precisa estar seguro e disponível no mesmo dia ou em 1 dia útil."
+      }
+    },
+    {
+      "id": "renda-fixa-basica",
+      "title": "4. Tesouro Direto, CDB e CDI",
+      "summary": "Desmistificando as siglas mais comuns da renda fixa brasileira.",
+      "minutes": 3,
+      "requires": ["juros-compostos", "reserva-emergencia"],
+      "position": { "col": 2, "row": 1 },
+      "levels": {
+        "intuition": "Na renda fixa você empresta dinheiro para o governo (Tesouro) ou para um banco (CDB/LCI/LCA) em troca de juros.\n\nO CDI anda colado na taxa Selic e serve como termômetro básico do mercado.",
+        "analogy": "Poupança rende pouco porque fica bem abaixo do CDI. Um CDB de 100% do CDI já entrega o padrão justo de mercado com segurança.",
+        "practice": "Fique de olho no FGC (protege até R$ 250 mil por CPF/instituição em CDB, LCI e LCA) e no prazo de resgate.",
+        "deep": "LCI e LCA são isentas de Imposto de Renda para pessoa física; CDB e Tesouro seguem a tabela regressiva de IR (de 22,5% até 15% acima de 2 anos)."
+      },
+      "checkpoint": {
+        "scenario": "Comparando um CDB de banco sólido rendendo 100% do CDI com liquidez diária vs. a Poupança tradicional, qual protege melhor seu dinheiro hoje?",
+        "options": [
+          "O CDB 100% CDI, pois rende mais que a poupança mantendo segurança e resgate rápido.",
+          "A Poupança, porque rende o dobro do CDI."
+        ],
+        "answer": 0,
+        "explanation": "Com a Selic acima de 8,5% ao ano, a poupança rende apenas 0,5% ao mês + TR, bem abaixo de 100% do CDI."
+      }
+    },
+    {
+      "id": "objetivos-prazo",
+      "title": "5. Casando objetivo e prazo",
+      "summary": "Como escolher o investimento certo separando curto, médio e longo prazo.",
+      "minutes": 2,
+      "requires": ["renda-fixa-basica"],
+      "position": { "col": 3, "row": 1 },
+      "levels": {
+        "intuition": "O erro mais comum não é escolher o ativo ruim — é colocar dinheiro de curto prazo em coisa de longo prazo.\n\nCurto prazo (até 2 anos): segurança e liquidez. Longo prazo (5+ anos): pode buscar retorno acima da inflação (IPCA+, ações, FIIs).",
+        "analogy": "Não se usa tênis de trilha para correr na piscina nem chinelo para escalar montanha: cada prazo pede uma ferramenta.",
+        "practice": "Separe seus objetivos em 3 potes: Emergência (hoje), Metas de 1–3 anos (viagem/carro) e Aposentadoria/Futuro (longo prazo).",
+        "deep": "Automatizar uma transferência fixa no dia em que o salário cai garante constância sem depender de força de vontade no fim do mês."
+      },
+      "checkpoint": {
+        "scenario": "Você vai usar um dinheiro daqui a 8 meses para pagar a entrada de um imóvel. Onde faz mais sentido deixá-lo?",
+        "options": [
+          "100% em ações voláteis.",
+          "Renda fixa segura com liquidez compatível com os 8 meses (ex: Tesouro Selic ou CDB).",
+          "Em um título travado por 10 anos."
+        ],
+        "answer": 1,
+        "explanation": "Para prazos curtos (8 meses), prioridade total é preservar o valor sem risco de queda na data do uso."
+      }
+    }
+  ]
+}
