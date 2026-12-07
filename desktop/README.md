@@ -1,11 +1,10 @@
-# Versão Desktop (Map-Anything)
+# Versão Desktop em Rust (Map-Anything)
 
-A versão desktop usa a mesma interface de `app/` e os mesmos mapas de `maps/` dentro de uma janela nativa via Electron (100% offline).
+Aplicação desktop nativa escrita em **Rust** (`tao` + `wry` WebView2 + servidor HTTP local embutido via `tiny_http`), reutilizando diretamente `app/` e `maps/` 100% offline.
 
-## Como rodar
+## Como compilar e rodar
 
 ```bash
 cd desktop
-npm install
-npm start
+cargo run --release
 ```

@@ -1,0 +1,11 @@
+[package]
+name = "map-anything-desktop"
+version = "0.1.0"
+edition = "2021"
+description = "Native Rust desktop app for Map-Anything using tao + wry"
+
+[dependencies]
+tao = "0.30"
+wry = "0.47"
+tiny_http = "0.12"
+serde_json = "1.0"

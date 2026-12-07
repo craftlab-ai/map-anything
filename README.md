@@ -1,54 +1,100 @@
-# Map-Anything
+<div align="center">
 
-**Aprenda qualquer coisa explorando mapas vivos (árvores de habilidades interativas).**
+<h1>Map-Anything</h1>
 
-Em vez de listas estáticas ou paredes de texto, cada assunto vira um mapa clicável com pré-requisitos reais, analogias do dia a dia, simuladores interativos e desafios práticos que destravam as próximas etapas.
+<p><strong>Aprenda qualquer coisa explorando mapas vivos — na Web e no Desktop (Rust).</strong></p>
 
-## Estrutura do Projeto (Web + Desktop)
+[![Live Web](https://img.shields.io/badge/Web-Abrir%20Ao%20Vivo-2563EB?style=flat&logo=googlechrome&logoColor=white)](https://marlon-agents.github.io/map-anything/)
+[![Verify Maps](https://img.shields.io/github/actions/workflow/status/marlon-agents/map-anything/verify.yml?style=flat&logo=githubactions&logoColor=white&label=Verify%20Maps)](https://github.com/marlon-agents/map-anything/actions/workflows/verify.yml)
+[![Deploy Pages](https://img.shields.io/github/actions/workflow/status/marlon-agents/map-anything/pages.yml?style=flat&logo=githubpages&logoColor=white&label=Web%20Deploy)](https://github.com/marlon-agents/map-anything/actions/workflows/pages.yml)
+[![Rust Desktop](https://img.shields.io/badge/Desktop-Rust%20%28tao%20%2B%20wry%29-EA580C?style=flat&logo=rust&logoColor=white)](#-versão-desktop-em-rust-offline)
+[![License: MIT](https://img.shields.io/badge/License-MIT-059669?style=flat)](LICENSE)
 
-```text
-map-anything/
-├── app/            # Interface compartilhada (usada na Web e no Desktop)
-├── maps/           # Mapas de aprendizagem (cada pasta = 1 assunto em map.json)
-├── core/           # Schema JSON, validador de grafos (verify.mjs) e servidor local
-├── desktop/        # Wrapper Desktop (Electron offline usando app/ + maps/)
-├── scripts/        # Build estático da versão Web (dist-web/)
-└── skills/         # Skill para assistentes de IA criarem novos mapas no padrão
-```
+</div>
+
+---
+
+<div align="center">
+  <img src="assets/demo-desktop.gif" alt="Map-Anything Desktop (Rust)" width="90%" />
+</div>
+
+<br/>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/preview-logic.png" alt="Mapa Lógica de Programação" width="100%" /><br/>
+      <strong>Lógica de Programação do Zero</strong> — simulador de código ao vivo e árvore de pré-requisitos.
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/preview-portuguese.png" alt="Mapa Português Sem Decoreba" width="100%" /><br/>
+      <strong>Português Sem Decoreba</strong> — laboratório interativo de vírgula, crase e escrita limpa.
+    </td>
+  </tr>
+</table>
+
+---
+
+Em vez de listas estáticas ou paredes de texto, o **Map-Anything** transforma qualquer tema em uma **árvore de habilidades interativa** com pré-requisitos reais, analogias do cotidiano, simuladores dentro de cada etapa e desafios que destravam o próximo nível.
+
+## Por que usar?
+* **Visão do todo:** você enxerga o assunto inteiro conectado (`Trancado` → `Liberado` → `Dominado`).
+* **3 camadas por etapa:** **1. Intuição (+ Analogia)**, **2. Na Prática (widgets interativos)** e **3. Aprofundar**.
+* **Aprenda qualquer coisa na hora:** clique em **`+ Criar mapa`** na barra superior para gerar mapas novos via IA (API OpenAI/Gemini ou grátis colando o prompt em qualquer chat de IA).
+* **Web + Desktop Rust:** mesma interface compartilhada rodando no navegador (GitHub Pages) e em app nativo Rust (`tao` + `wry`).
+
+---
 
 ## Mapas incluídos
 | Mapa | Área | Etapas |
 | :--- | :--- | :---: |
-| `logica-programacao` | Tecnologia & Programação | 6 |
-| `pt-sem-decoreba` | Comunicação & Escrita | 6 |
-| `fraude-bancaria` | Dados, IA & Bancos | 5 |
+| [`logica-programacao`](maps/logica-programacao/map.json) | Tecnologia & Programação | 6 |
+| [`pt-sem-decoreba`](maps/pt-sem-decoreba/map.json) | Comunicação & Escrita | 6 |
+| [`fraude-bancaria`](maps/fraude-bancaria/map.json) | Dados, IA & Bancos | 5 |
+
+---
+
+## Arquitetura do Repositório
+
+```text
+map-anything/
+├── app/                     # Interface Web/Desktop compartilhada (HTML, CSS, ESM JS + widgets)
+├── maps/                    # Catálogo aberto de mapas (cada pasta = 1 assunto em map.json)
+├── core/                    # JSON Schema, validador de grafos (verify.mjs) e servidor local
+├── desktop/                 # App Desktop nativo em Rust (tao + wry + tiny_http)
+├── scripts/                 # Empacotador estático para Web (dist-web/)
+├── skills/                  # Skill oficial para coding agents gerarem novos mapas
+└── .github/workflows/       # CI (validação de mapas) + Deploy automático no GitHub Pages
+```
+
+---
 
 ## Como rodar
 
-### Versão Web (Online e Local)
-* **Online (GitHub Pages):** https://marlon-agents.github.io/map-anything/
-
+### 🌐 Versão Web
+* **Ao vivo:** **[marlon-agents.github.io/map-anything](https://marlon-agents.github.io/map-anything/)**
+* **Local (sem instalar dependências):**
 ```bash
 node core/verify.mjs
 node core/serve.mjs
 ```
-Abra `http://127.0.0.1:4173` no navegador.
+Abra `http://127.0.0.1:4173`.
 
-### Gerar build Web estático (GitHub Pages / Netlify / Vercel)
+* **Gerar build estático:**
 ```bash
 node scripts/build-web.mjs
 ```
-Gera a pasta `dist-web/` pronta para publicação estática.
 
-### Versão Desktop (Offline)
+### 🦀 Versão Desktop em Rust (Offline)
 ```bash
 cd desktop
-npm install
-npm start
+cargo run --release
 ```
 
-## Criar um novo mapa (manual ou com IA)
+---
+
+## Contribuir com novos mapas
 Veja [CONTRIBUTING.md](CONTRIBUTING.md) e a skill em [skills/map-anything/SKILL.md](skills/map-anything/SKILL.md).
 
 ## Licença
-MIT
+[MIT](LICENSE)
