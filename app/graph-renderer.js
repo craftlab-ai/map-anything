@@ -136,7 +136,7 @@ export class GraphRenderer {
       const badge = document.createElement('span');
       badge.className = 'node-state-label';
       badge.textContent =
-        state === 'mastered' ? '✅ Dominado' : state === 'available' ? '🔵 Liberado' : '🔒 Trancado';
+        state === 'mastered' ? '✅ Mastered' : state === 'available' ? '🔵 Unlocked' : '🔒 Locked';
 
       const time = document.createElement('span');
       time.className = 'node-time';

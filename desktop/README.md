@@ -1,8 +1,8 @@
-# Versão Desktop em Rust (Map-Anything)
+# Rust Desktop App (Map-Anything)
 
-Aplicação desktop nativa escrita em **Rust** (`tao` + `wry` WebView2 + servidor HTTP local embutido via `tiny_http`), reutilizando diretamente `app/` e `maps/` 100% offline.
+Native desktop application written in **Rust** (`tao` + `wry` WebView2 + embedded `tiny_http` local server), reusing `app/` and `maps/` 100% offline.
 
-## Como compilar e rodar
+## Build & Run
 
 ```bash
 cd desktop

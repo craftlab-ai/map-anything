@@ -1,7 +1,7 @@
 {
   "name": "map-anything",
   "version": "0.1.0",
-  "description": "Aprenda qualquer coisa explorando mapas vivos e interativos.",
+  "description": "Learn anything through interactive skill maps (Web + Rust Desktop).",
   "type": "module",
   "scripts": {
     "start": "node core/serve.mjs",

@@ -65,13 +65,13 @@ fn load_all_maps(maps_dir: &Path) -> Vec<Value> {
     }
     if maps.is_empty() {
         for raw in [
-            include_str!("../../maps/logica-programacao/map.json"),
-            include_str!("../../maps/pt-sem-decoreba/map.json"),
-            include_str!("../../maps/uso-da-virgula/map.json"),
-            include_str!("../../maps/sql-na-pratica/map.json"),
-            include_str!("../../maps/git-github/map.json"),
-            include_str!("../../maps/financas-pessoais/map.json"),
-            include_str!("../../maps/fraude-bancaria/map.json"),
+            include_str!("../../maps/programming-logic/map.json"),
+            include_str!("../../maps/clear-writing/map.json"),
+            include_str!("../../maps/comma-mastery/map.json"),
+            include_str!("../../maps/sql-basics-to-joins/map.json"),
+            include_str!("../../maps/git-and-github/map.json"),
+            include_str!("../../maps/personal-finance/map.json"),
+            include_str!("../../maps/banking-fraud-detection/map.json"),
         ] {
             if let Ok(val) = serde_json::from_str::<Value>(raw) {
                 maps.push(val);
@@ -179,7 +179,7 @@ fn main() -> wry::Result<()> {
 
     let event_loop = EventLoop::new();
     let window = WindowBuilder::new()
-        .with_title("Map-Anything — Aprenda Qualquer Coisa")
+        .with_title("Map-Anything — Learn Anything")
         .with_inner_size(tao::dpi::LogicalSize::new(1320.0, 840.0))
         .build(&event_loop)
         .expect("Failed to create desktop window");

@@ -1,0 +1,267 @@
+{
+  "id": "programming-logic",
+  "title": "Programming Logic from Scratch",
+  "subtitle": "Understand how every program works: steps, variables, decisions, loops, lists, and functions.",
+  "category": "Technology & Programming",
+  "language": "en",
+  "estimatedMinutes": 16,
+  "nodes": [
+    {
+      "id": "algorithms-steps",
+      "title": "1. What is an Algorithm",
+      "summary": "Computers never guess: they execute an exact sequence of unambiguous steps.",
+      "minutes": 2,
+      "requires": [],
+      "position": { "col": 0, "row": 1 },
+      "levels": {
+        "intuition": "An algorithm is simply a step-by-step recipe to solve a problem.\n\nUnlike humans, a computer follows instructions literally, in the exact order written, without reading between the lines.",
+        "analogy": "Think of giving instructions to a robot to make coffee: if you just say 'add coffee', it gets stuck unless you specify where the jar is, how much to scoop, and where to pour.",
+        "practice": "Most beginner logic bugs happen because steps are out of order (for example, trying to calculate a total before reading the price).",
+        "deep": "Every algorithm has 3 core stages: Input (what comes in), Processing (what you transform), and Output (the final result)."
+      },
+      "widget": {
+        "type": "logic-sim",
+        "title": "Order changes everything",
+        "instruction": "Compare the two flows below to see why sequence matters:",
+        "scenarios": [
+          {
+            "label": "Right order",
+            "code": "1. Read price = 100\n2. Apply discount = price * 0.9\n3. Show discount",
+            "output": "90",
+            "why": "First you have the price, then you compute the discount, and finally you display it."
+          },
+          {
+            "label": "Wrong order (bug)",
+            "code": "1. Apply discount = price * 0.9\n2. Read price = 100\n3. Show discount",
+            "output": "ERROR: 'price' does not exist yet!",
+            "why": "On line 1, the computer does not know what 'price' is yet."
+          }
+        ]
+      },
+      "checkpoint": {
+        "scenario": "You want to calculate the average of two student grades. Which order works without error?",
+        "options": [
+          "Show average -> Add grades -> Ask for both grades.",
+          "Ask for grade 1 and grade 2 -> Add them -> Divide by 2 -> Show average.",
+          "Divide by 2 -> Ask for grade 1 -> Add grade 2."
+        ],
+        "answer": 1,
+        "explanation": "Input first (read grades), processing in the middle (sum and divide), output last (display result)."
+      }
+    },
+    {
+      "id": "variables-types",
+      "title": "2. Variables & Data Types",
+      "summary": "How programs store information in memory using labeled boxes.",
+      "minutes": 2,
+      "requires": ["algorithms-steps"],
+      "position": { "col": 1, "row": 0 },
+      "levels": {
+        "intuition": "To remember values along the way, a program stores them in variables.\n\nEach value has a type: Text (string, e.g. \"Ana\"), Number (e.g. 42 or 19.90), or True/False (boolean).",
+        "analogy": "A variable is a moving box with a label on the outside (like 'balance'). You can swap what is inside while keeping the same label.",
+        "practice": "Mixing types is a classic bug: adding the text \"10\" and \"5\" can produce \"105\" instead of 15!",
+        "deep": "In programming, '=' does not mean mathematical equality — it means 'STORE this value inside the box' (assignment)."
+      },
+      "widget": {
+        "type": "logic-sim",
+        "title": "Testing types in memory",
+        "instruction": "Click to see the difference between storing numbers vs. text:",
+        "scenarios": [
+          {
+            "label": "Numbers (addition)",
+            "code": "a = 10\nb = 5\nresult = a + b",
+            "output": "15",
+            "why": "Since both are numbers, '+' performs math addition."
+          },
+          {
+            "label": "Text (concatenation)",
+            "code": "a = \"10\"\nb = \"5\"\nresult = a + b",
+            "output": "\"105\"",
+            "why": "With quotes, both are strings! '+' glues the two texts together."
+          }
+        ]
+      },
+      "checkpoint": {
+        "scenario": "A program runs:\nage = 20\nage = age + 1\nWhat value is stored in 'age' at the end?",
+        "options": [
+          "20",
+          "21",
+          "\"age + 1\""
+        ],
+        "answer": 1,
+        "explanation": "First it reads the current value (20), adds 1 (21), and stores 21 back into 'age'."
+      }
+    },
+    {
+      "id": "decisions-if-else",
+      "title": "3. Decisions (IF / ELSE)",
+      "summary": "How code chooses different paths depending on the situation.",
+      "minutes": 3,
+      "requires": ["variables-types"],
+      "position": { "col": 1, "row": 2 },
+      "levels": {
+        "intuition": "Useful programs make decisions constantly: IF the password matches, let the user in; ELSE, block access.\n\nEvery condition evaluates to only one of two values: True or False.",
+        "analogy": "It is a fork in the road with a sign: 'Enough balance? -> Left lane (Approve). Not enough? -> Right lane (Decline).'",
+        "practice": "Test the same code below with different numbers to see which branch runs.",
+        "deep": "You can combine conditions using AND (both must be true) or OR (at least one must be true)."
+      },
+      "widget": {
+        "type": "logic-sim",
+        "title": "Payment Simulator (IF / ELSE)",
+        "instruction": "Switch the purchase amount to see which path runs:",
+        "scenarios": [
+          {
+            "label": "Balance 200 / Purchase 120",
+            "code": "balance = 200\npurchase = 120\nIF balance >= purchase:\n  \"Payment approved!\"\nELSE:\n  \"Insufficient funds\"",
+            "output": "Payment approved!",
+            "why": "200 >= 120 is True, so it enters the IF block and skips ELSE."
+          },
+          {
+            "label": "Balance 200 / Purchase 350",
+            "code": "balance = 200\npurchase = 350\nIF balance >= purchase:\n  \"Payment approved!\"\nELSE:\n  \"Insufficient funds\"",
+            "output": "Insufficient funds",
+            "why": "200 >= 350 is False, so it skips IF and runs the ELSE block."
+          }
+        ]
+      },
+      "checkpoint": {
+        "scenario": "To unlock VIP access, a user must have (active_subscription == TRUE) AND (age >= 18). A user has an active subscription, but is 16. What happens?",
+        "options": [
+          "Access granted, because one condition is true.",
+          "Access denied, because 'AND' requires both conditions to be true."
+        ],
+        "answer": 1,
+        "explanation": "With 'AND', if either side is False, the entire condition evaluates to False."
+      }
+    },
+    {
+      "id": "loops-repetition",
+      "title": "4. Loops (Repetition)",
+      "summary": "Repeat a task 1,000 times without copying and pasting code.",
+      "minutes": 3,
+      "requires": ["decisions-if-else"],
+      "position": { "col": 2, "row": 0 },
+      "levels": {
+        "intuition": "If you need to send 500 invoices or count from 1 to 100, you don't write 500 identical lines — you use a loop with a stopping condition.",
+        "analogy": "Like washing dishes: 'WHILE there is a dirty plate in the sink, wash one plate and remove it.' If you forget to remove it, it runs forever!",
+        "practice": "Always check two things in every loop: (1) where it starts and (2) what guarantees it will stop.",
+        "deep": "The two main loop forms are FOR (when you know how many times or iterate over items) and WHILE (when repeating until a condition changes)."
+      },
+      "widget": {
+        "type": "logic-sim",
+        "title": "Inside a Loop",
+        "instruction": "Compare a healthy loop with an infinite loop:",
+        "scenarios": [
+          {
+            "label": "Loop with exit",
+            "code": "tries = 1\nWHILE tries <= 3:\n  show(tries)\n  tries = tries + 1",
+            "output": "1, 2, 3 (and stops!)",
+            "why": "'tries + 1' moves the counter past 3 and ends the loop."
+          },
+          {
+            "label": "Infinite loop (freeze)",
+            "code": "tries = 1\nWHILE tries <= 3:\n  show(tries)\n  (forgot to add +1)",
+            "output": "1, 1, 1, 1, 1... forever!",
+            "why": "'tries' stays at 1, so '1 <= 3' is always True and the app freezes."
+          }
+        ]
+      },
+      "checkpoint": {
+        "scenario": "What is the main cause of an 'infinite loop' that freezes an application?",
+        "options": [
+          "Using short variable names.",
+          "The stopping condition never becomes False inside the loop.",
+          "Having more than 10 lines of code."
+        ],
+        "answer": 1,
+        "explanation": "If nothing inside the loop changes the condition to False, the computer repeats forever."
+      }
+    },
+    {
+      "id": "lists-arrays",
+      "title": "5. Lists (Arrays)",
+      "summary": "Store multiple items in one variable and process them one by one.",
+      "minutes": 3,
+      "requires": ["decisions-if-else"],
+      "position": { "col": 2, "row": 2 },
+      "levels": {
+        "intuition": "Instead of creating user1, user2, user3..., you create ONE list called 'users'.\n\nFamous detail: in most languages, index counting starts at ZERO (0, 1, 2...), not 1!",
+        "analogy": "Think of a building whose floors start at Ground (0), then 1st floor (1), 2nd floor (2).",
+        "practice": "Combining a List + a Loop lets you inspect every item automatically — that is how every feed, cart, and table works.",
+        "deep": "Accessing a position that does not exist (like item 5 in a 3-item list) causes one of the most common bugs (Index Out of Range)."
+      },
+      "widget": {
+        "type": "logic-sim",
+        "title": "Index 0 vs. Index 1",
+        "instruction": "See which item comes out depending on the index:",
+        "scenarios": [
+          {
+            "label": "Get index [0]",
+            "code": "fruits = [\"Apple\", \"Banana\", \"Grape\"]\nshow(fruits[0])",
+            "output": "\"Apple\"",
+            "why": "The first item in a list always lives at index 0."
+          },
+          {
+            "label": "Get index [1]",
+            "code": "fruits = [\"Apple\", \"Banana\", \"Grape\"]\nshow(fruits[1])",
+            "output": "\"Banana\"",
+            "why": "Index 1 is actually the second item!"
+          }
+        ]
+      },
+      "checkpoint": {
+        "scenario": "In the list scores = [7, 9, 10], which expression gets the number 10?",
+        "options": [
+          "scores[3]",
+          "scores[2]",
+          "scores[1]"
+        ],
+        "answer": 1,
+        "explanation": "7 is at index 0, 9 is at index 1, and 10 is at index 2."
+      }
+    },
+    {
+      "id": "functions-debugging",
+      "title": "6. Functions + Bug Hunt",
+      "summary": "Package reusable logic and spot bugs by tracing code line by line.",
+      "minutes": 3,
+      "requires": ["loops-repetition", "lists-arrays"],
+      "position": { "col": 3, "row": 1 },
+      "levels": {
+        "intuition": "A function gives a name to a block of code you want to reuse (e.g. calculateShipping(zip)).\n\nYou pass inputs in, the function runs its steps, and returns the result.",
+        "analogy": "Like the 'Quick Wash' button on a washing machine: you don't press 15 buttons every time — you just call the saved function.",
+        "practice": "When code misbehaves (a bug), trace it line by line writing down what each variable holds at every step.",
+        "deep": "Small, well-named functions that do one job well are the foundation of clean, maintainable software."
+      },
+      "widget": {
+        "type": "logic-sim",
+        "title": "Function Bug Hunt",
+        "instruction": "Compare the buggy function with the fixed version:",
+        "scenarios": [
+          {
+            "label": "Buggy code",
+            "code": "function total(prices):\n  sum = 0\n  FOR each p IN prices:\n    sum = p  // <-- OOPS!\n  return sum",
+            "output": "Returns only the LAST price!",
+            "why": "It overwrote 'sum' on every loop instead of adding to the previous sum."
+          },
+          {
+            "label": "Fixed code",
+            "code": "function total(prices):\n  sum = 0\n  FOR each p IN prices:\n    sum = sum + p\n  return sum",
+            "output": "Adds all prices correctly!",
+            "why": "Each iteration now accumulates onto the running total."
+          }
+        ]
+      },
+      "checkpoint": {
+        "scenario": "A function should return the largest number in [4, 15, 8], but the code says:\nmax = 0\nFOR each n IN list:\n  IF n < max: max = n\nWhat will it return?",
+        "options": [
+          "15",
+          "0, because '<' is backwards (it should be '>').",
+          "4"
+        ],
+        "answer": 1,
+        "explanation": "No number in the list is smaller than 0, so 'max' never updates. Flipping '<' to '>' returns 15!"
+      }
+    }
+  ]
+}

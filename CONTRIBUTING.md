@@ -1,15 +1,15 @@
-# Contribuindo com novos mapas
+# Contributing New Maps
 
-Você pode adicionar um mapa sobre **qualquer assunto** em poucos minutos:
+You can add a learning map for **any subject** in a few minutes:
 
-1. Crie uma pasta em `maps/<nome-do-mapa>/` (use letras minúsculas e hífen, ex: `sql-na-pratica`).
-2. Crie o arquivo `maps/<nome-do-mapa>/map.json` seguindo `core/schema.json` (ou peça para seu assistente de IA seguir `skills/map-anything/SKILL.md`).
-3. Garanta que:
-   - `id` tem o mesmo nome da pasta;
-   - existe ao menos 1 etapa inicial com `"requires": []`;
-   - não há ciclos de dependência entre etapas;
-   - cada etapa tem `intuition`, `analogy`, `practice`, `deep` e `checkpoint`.
-4. Valide antes de abrir o PR:
+1. Create a folder at `maps/<map-slug>/` (lowercase letters and hyphens, e.g. `python-for-data`).
+2. Create `maps/<map-slug>/map.json` following `core/schema.json` (or ask your AI coding assistant using `skills/map-anything/SKILL.md`).
+3. Make sure that:
+   - `id` matches the folder name;
+   - at least 1 root step has `"requires": []`;
+   - there are no dependency cycles;
+   - every step includes `intuition`, `analogy`, `practice`, `deep`, and `checkpoint`.
+4. Validate locally before opening a PR:
 
 ```bash
 node core/verify.mjs

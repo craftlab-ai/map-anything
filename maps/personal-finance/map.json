@@ -1,0 +1,145 @@
+{
+  "id": "personal-finance",
+  "title": "Personal Finance & Emergency Fund",
+  "subtitle": "Organize cash flow, escape high-interest debt, build an emergency fund, and master compound interest.",
+  "category": "Finance & Life Skills",
+  "language": "en",
+  "estimatedMinutes": 12,
+  "nodes": [
+    {
+      "id": "cash-flow",
+      "title": "1. Real Cash Flow",
+      "summary": "See where your money actually goes before trying to invest.",
+      "minutes": 2,
+      "requires": [],
+      "position": { "col": 0, "row": 1 },
+      "levels": {
+        "intuition": "It doesn't matter how much you earn if every raise turns into higher fixed bills.\n\nStep one is splitting spending into: Essentials, Lifestyle, and Future (savings/debt).",
+        "analogy": "Trying to invest without tracking cash flow is like filling a leaky bucket without checking where the holes are.",
+        "practice": "You don't need to track every coffee: inspect the top 3 categories on last month's statement (usually housing, dining/subscriptions, and installments).",
+        "deep": "Long installment plans lock up future paychecks before the money even hits your account."
+      },
+      "checkpoint": {
+        "scenario": "What is the best first step for someone who always runs out of money before month-end?",
+        "options": [
+          "Buy volatile stocks to try doubling money fast.",
+          "Audit fixed bills and recurring charges from the last 30 days to find leaks.",
+          "Open 5 different checking accounts."
+        ],
+        "answer": 1,
+        "explanation": "Without diagnosing cash flow and recurring commitments, any financial plan fails."
+      }
+    },
+    {
+      "id": "compound-interest",
+      "title": "2. Compound Interest (For vs. Against You)",
+      "summary": "Understand the snowball that builds wealth for investors and crushes credit card debt.",
+      "minutes": 2,
+      "requires": ["cash-flow"],
+      "position": { "col": 1, "row": 0 },
+      "levels": {
+        "intuition": "Compound interest is interest on top of interest. On revolving credit card debt, that snowball grows against you fast.\n\nIn long-term investments, it works in your favor over decades.",
+        "analogy": "It is a snowball rolling downhill: tiny at first, then massive surprisingly fast.",
+        "practice": "Golden rule: if you carry high-interest debt (credit cards/payday loans), paying it off beats almost any safe investment.",
+        "deep": "Real return is your nominal yield minus inflation and taxes."
+      },
+      "checkpoint": {
+        "scenario": "You have $3,000 saved and a credit card balance charging 24% APR. What makes the most financial sense?",
+        "options": [
+          "Leave the $3,000 earning 4% in savings and pay only the minimum.",
+          "Pay down the high-interest credit card debt first.",
+          "Wait until the balance doubles before paying."
+        ],
+        "answer": 1,
+        "explanation": "No safe investment guarantees 24% — eliminating expensive debt is the highest guaranteed return."
+      }
+    },
+    {
+      "id": "emergency-fund",
+      "title": "3. Emergency Fund",
+      "summary": "The financial cushion that keeps surprises from turning into debt.",
+      "minutes": 3,
+      "requires": ["cash-flow"],
+      "position": { "col": 1, "row": 2 },
+      "levels": {
+        "intuition": "An emergency fund isn't meant to make you rich — it exists so a car repair, medical bill, or job change doesn't force you into debt.\n\nAim for 3 to 6 months of essential living expenses.",
+        "analogy": "It is your car's airbag: you don't drive planning to crash, but when something happens, it prevents disaster.",
+        "practice": "Your emergency fund needs **instant liquidity** (withdraw anytime) and **safety** (high-yield savings / money market / T-bills) — never stocks or crypto.",
+        "deep": "Freelancers or people with variable income should aim closer to 6–12 months of essential expenses."
+      },
+      "widget": {
+        "type": "tradeoff-slider",
+        "title": "Where to park your emergency fund?",
+        "instruction": "Compare safety/liquidity vs. chasing high returns on your emergency fund:",
+        "sliderLabel": "Risk level accepted",
+        "min": 5,
+        "max": 95,
+        "initial": 15,
+        "metricA": "Chance of losing value when you need cash",
+        "metricB": "Safety & instant availability",
+        "invertA": false,
+        "invertB": true,
+        "lowText": "Ideal for emergencies! High-yield savings / T-bills: withdraw anytime with zero drama.",
+        "midText": "Careful: assets with lockups or swings can be down on the exact day an emergency hits.",
+        "highText": "Danger! Putting an emergency fund in volatile assets can force you to sell at a loss."
+      },
+      "checkpoint": {
+        "scenario": "Which trait is MANDATORY for emergency fund money?",
+        "options": [
+          "High volatility with a chance to double in 1 month.",
+          "Immediate liquidity (fast access) and low risk of loss.",
+          "Locked for 5 years with no early withdrawal."
+        ],
+        "answer": 1,
+        "explanation": "Emergencies don't give advance notice — the cash must be safe and accessible right away."
+      }
+    },
+    {
+      "id": "safe-yield-basics",
+      "title": "4. Savings, CDs & Index Funds",
+      "summary": "Demystifying the core building blocks for beginners.",
+      "minutes": 3,
+      "requires": ["compound-interest", "emergency-fund"],
+      "position": { "col": 2, "row": 1 },
+      "levels": {
+        "intuition": "Safe cash vehicles (high-yield savings, Treasury bills, CDs) protect your principal and pay steady interest.\n\nFor long-term growth, low-cost broad index funds spread your money across hundreds of companies at once.",
+        "analogy": "Instead of betting on one horse, a broad index fund owns a tiny slice of the whole racetrack.",
+        "practice": "Always check fees (expense ratios) and withdrawal rules before putting money anywhere.",
+        "deep": "Keep emergency cash in FDIC-insured or government-backed accounts, and invest long-term money consistently regardless of headlines."
+      },
+      "checkpoint": {
+        "scenario": "Comparing a 0.01% traditional checking account vs. a 4.5% FDIC-insured high-yield savings account for your emergency fund, which is better?",
+        "options": [
+          "The high-yield savings account, because it preserves safety and liquidity while beating inflation far better.",
+          "The 0.01% account, because lower interest is safer."
+        ],
+        "answer": 0,
+        "explanation": "Both are safe and liquid, so keeping cash at 0.01% quietly loses purchasing power every year."
+      }
+    },
+    {
+      "id": "matching-goals-time",
+      "title": "5. Matching Goals to Time Horizons",
+      "summary": "Choose the right tool by separating short-, medium-, and long-term money.",
+      "minutes": 2,
+      "requires": ["safe-yield-basics"],
+      "position": { "col": 3, "row": 1 },
+      "levels": {
+        "intuition": "The most common mistake isn't picking a bad asset — it is putting short-term money into a long-term asset.\n\nShort term (under 2 years): safety & liquidity. Long term (5+ years): growth assets that outpace inflation.",
+        "analogy": "You don't wear hiking boots to swim or flip-flops to climb a mountain: each timeline needs the right gear.",
+        "practice": "Split goals into 3 buckets: Emergencies (today), 1–3 year goals (home/car), and Retirement (long term).",
+        "deep": "Automating a fixed transfer on payday builds consistency without relying on willpower."
+      },
+      "checkpoint": {
+        "scenario": "You will need $15,000 in 8 months for a home down payment. Where does it belong?",
+        "options": [
+          "100% in volatile stocks.",
+          "Safe, liquid cash or short-term Treasury/high-yield savings.",
+          "A 10-year locked bond."
+        ],
+        "answer": 1,
+        "explanation": "For an 8-month horizon, protecting the principal is top priority so market drops can't derail your purchase."
+      }
+    }
+  ]
+}

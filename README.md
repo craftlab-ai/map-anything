@@ -2,13 +2,13 @@
 
 <h1>Map-Anything</h1>
 
-<p><strong>Aprenda qualquer coisa explorando mapas vivos — na Web e no Desktop (Rust).</strong></p>
+<p><strong>Learn anything through interactive skill maps — on the Web and Native Rust Desktop.</strong></p>
 
-[![Live Web](https://img.shields.io/badge/Web-Abrir%20Ao%20Vivo-2563EB?style=flat&logo=googlechrome&logoColor=white)](https://craftlab-ai.github.io/map-anything/)
-[![Download Desktop](https://img.shields.io/badge/Desktop-Baixar%20Windows%20(.zip)-EA580C?style=flat&logo=rust&logoColor=white)](https://github.com/craftlab-ai/map-anything/releases/latest/download/map-anything-desktop-windows-x64.zip)
+[![Live Web](https://img.shields.io/badge/Web-Launch%20Live-2563EB?style=flat&logo=googlechrome&logoColor=white)](https://craftlab-ai.github.io/map-anything/)
+[![Download Desktop](https://img.shields.io/badge/Desktop-Download%20Windows%20(.zip)-EA580C?style=flat&logo=rust&logoColor=white)](https://github.com/craftlab-ai/map-anything/releases/latest/download/map-anything-desktop-windows-x64.zip)
 [![Verify Maps](https://img.shields.io/github/actions/workflow/status/craftlab-ai/map-anything/verify.yml?style=flat&logo=githubactions&logoColor=white&label=Verify%20Maps)](https://github.com/craftlab-ai/map-anything/actions/workflows/verify.yml)
 [![Deploy Pages](https://img.shields.io/github/actions/workflow/status/craftlab-ai/map-anything/pages.yml?style=flat&logo=githubpages&logoColor=white&label=Web%20Deploy)](https://github.com/craftlab-ai/map-anything/actions/workflows/pages.yml)
-[![Rust Desktop](https://img.shields.io/badge/Desktop-Rust%20%28tao%20%2B%20wry%29-EA580C?style=flat&logo=rust&logoColor=white)](#-versão-desktop-em-rust-offline)
+[![Rust Desktop](https://img.shields.io/badge/Desktop-Rust%20%28tao%20%2B%20wry%29-EA580C?style=flat&logo=rust&logoColor=white)](#-rust-desktop-app-offline)
 [![License: MIT](https://img.shields.io/badge/License-MIT-059669?style=flat)](LICENSE)
 
 </div>
@@ -24,75 +24,75 @@
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="assets/preview-logic.png" alt="Mapa Lógica de Programação" width="100%" /><br/>
-      <strong>Lógica de Programação do Zero</strong> — simulador de código ao vivo e árvore de pré-requisitos.
+      <img src="assets/preview-logic.png" alt="Programming Logic Map" width="100%" /><br/>
+      <strong>Programming Logic from Scratch</strong> — live code simulator &amp; prerequisite skill tree.
     </td>
     <td width="50%" valign="top">
-      <img src="assets/preview-portuguese.png" alt="Mapa Português Sem Decoreba" width="100%" /><br/>
-      <strong>Português Sem Decoreba</strong> — laboratório interativo de vírgula, crase e escrita limpa.
+      <img src="assets/preview-portuguese.png" alt="Clear Writing Map" width="100%" /><br/>
+      <strong>Interactive Writing Lab</strong> — hands-on comma lab, logic checks &amp; text trimmer.
     </td>
   </tr>
 </table>
 
 ---
 
-Em vez de listas estáticas ou paredes de texto, o **Map-Anything** transforma qualquer tema em uma **árvore de habilidades interativa** com pré-requisitos reais, analogias do cotidiano, simuladores dentro de cada etapa e desafios que destravam o próximo nível.
+Instead of static lists or walls of text, **Map-Anything** turns any subject into an **interactive skill tree** with real prerequisites, everyday analogies, hands-on widgets inside every step, and quick challenges that unlock what comes next.
 
-## Por que usar?
-* **Visão do todo:** você enxerga o assunto inteiro conectado (`Trancado` → `Liberado` → `Dominado`).
-* **3 camadas por etapa:** **1. Intuição (+ Analogia)**, **2. Na Prática (widgets interativos)** e **3. Aprofundar**.
-* **Aprenda qualquer coisa na hora:** clique em **`+ Criar mapa`** na barra superior para gerar mapas novos via IA (API OpenAI/Gemini ou grátis colando o prompt em qualquer chat de IA).
-* **Web + Desktop Rust:** mesma interface compartilhada rodando no navegador (GitHub Pages) e em app nativo Rust (`tao` + `wry`).
+## Why Map-Anything?
+* **See the big picture:** track the whole subject at a glance (`Locked` → `Unlocked` → `Mastered`).
+* **3 layers per step:** **1. Intuition (+ Analogy)**, **2. Practice (interactive widgets)**, and **3. Deep Dive**.
+* **Learn any topic on demand:** click **`+ Create map`** in the top bar to generate new maps via AI (OpenAI/Gemini API key or free Copy-Prompt → Paste-JSON workflow).
+* **Web + Rust Desktop:** shared UI running live in the browser (GitHub Pages) and natively offline in Rust (`tao` + `wry`).
 
 ---
 
-## Mapas incluídos
-| Mapa | Área | Etapas |
+## Included Maps
+| Map | Category | Steps |
 | :--- | :--- | :---: |
-| [`logica-programacao`](maps/logica-programacao/map.json) | Tecnologia & Programação | 6 |
-| [`pt-sem-decoreba`](maps/pt-sem-decoreba/map.json) | Comunicação & Escrita | 6 |
-| [`uso-da-virgula`](maps/uso-da-virgula/map.json) | Comunicação & Escrita | 6 |
-| [`sql-na-pratica`](maps/sql-na-pratica/map.json) | Dados & Engenharia | 5 |
-| [`git-github`](maps/git-github/map.json) | Tecnologia & Programação | 5 |
-| [`financas-pessoais`](maps/financas-pessoais/map.json) | Finanças & Vida Adulta | 5 |
-| [`fraude-bancaria`](maps/fraude-bancaria/map.json) | Dados, IA & Bancos | 5 |
+| [`programming-logic`](maps/programming-logic/map.json) | Technology & Programming | 6 |
+| [`sql-basics-to-joins`](maps/sql-basics-to-joins/map.json) | Data & Engineering | 5 |
+| [`git-and-github`](maps/git-and-github/map.json) | Technology & Programming | 5 |
+| [`banking-fraud-detection`](maps/banking-fraud-detection/map.json) | Data, AI & Banking | 5 |
+| [`personal-finance`](maps/personal-finance/map.json) | Finance & Life Skills | 5 |
+| [`clear-writing`](maps/clear-writing/map.json) | Communication & Writing | 6 |
+| [`comma-mastery`](maps/comma-mastery/map.json) | Communication & Writing | 6 |
 
 ---
 
-## Arquitetura do Repositório
+## Repository Structure
 
 ```text
 map-anything/
-├── app/                     # Interface Web/Desktop compartilhada (HTML, CSS, ESM JS + widgets)
-├── maps/                    # Catálogo aberto de mapas (cada pasta = 1 assunto em map.json)
-├── core/                    # JSON Schema, validador de grafos (verify.mjs) e servidor local
-├── desktop/                 # App Desktop nativo em Rust (tao + wry + tiny_http)
-├── scripts/                 # Empacotador estático para Web (dist-web/)
-├── skills/                  # Skill oficial para coding agents gerarem novos mapas
-└── .github/workflows/       # CI (validação de mapas) + Deploy automático no GitHub Pages
+├── app/                     # Shared Web/Desktop UI (HTML, CSS, ESM JS + interactive widgets)
+├── maps/                    # Open map catalog (each folder = 1 topic in map.json)
+├── core/                    # JSON Schema, DAG validator (verify.mjs), and local server
+├── desktop/                 # Native Rust Desktop app (tao + wry + tiny_http)
+├── scripts/                 # Static Web bundler (dist-web/)
+├── skills/                  # Official skill for AI coding agents to generate new maps
+└── .github/workflows/       # CI map validation, GitHub Pages deploy, and Desktop releases
 ```
 
 ---
 
-## Como rodar
+## Quick Start
 
-### 🌐 Versão Web
-* **Ao vivo:** **[craftlab-ai.github.io/map-anything](https://craftlab-ai.github.io/map-anything/)**
-* **Local (sem instalar dependências):**
+### 🌐 Web Version
+* **Live:** **[craftlab-ai.github.io/map-anything](https://craftlab-ai.github.io/map-anything/)**
+* **Local (zero dependencies):**
 ```bash
 node core/verify.mjs
 node core/serve.mjs
 ```
-Abra `http://127.0.0.1:4173`.
+Open `http://127.0.0.1:4173`.
 
-* **Gerar build estático:**
+* **Static Web Build:**
 ```bash
 node scripts/build-web.mjs
 ```
 
-### 🦀 Versão Desktop em Rust (Offline)
-* **Download direto (Windows x64):** **[Baixar map-anything-desktop-windows-x64.zip](https://github.com/craftlab-ai/map-anything/releases/latest/download/map-anything-desktop-windows-x64.zip)** *(extraia o `.zip` e dê dois cliques em `map-anything-desktop.exe`)* — veja também todas as versões em **[Releases](https://github.com/craftlab-ai/map-anything/releases)**.
-* **Ou compilar do código-fonte:**
+### 🦀 Rust Desktop App (Offline)
+* **Direct download (Windows x64):** **[Download map-anything-desktop-windows-x64.zip](https://github.com/craftlab-ai/map-anything/releases/latest/download/map-anything-desktop-windows-x64.zip)** *(extract the `.zip` and double-click `map-anything-desktop.exe`)* — see all versions in **[Releases](https://github.com/craftlab-ai/map-anything/releases)**.
+* **Or build from source:**
 ```bash
 cd desktop
 cargo run --release
@@ -100,8 +100,8 @@ cargo run --release
 
 ---
 
-## Contribuir com novos mapas
-Veja [CONTRIBUTING.md](CONTRIBUTING.md) e a skill em [skills/map-anything/SKILL.md](skills/map-anything/SKILL.md).
+## Contributing New Maps
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [skills/map-anything/SKILL.md](skills/map-anything/SKILL.md). Check out our open `good first issue` map requests in **[Issues](https://github.com/craftlab-ai/map-anything/issues)**!
 
-## Licença
+## License
 [MIT](LICENSE)

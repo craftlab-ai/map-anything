@@ -1,0 +1,220 @@
+{
+  "id": "clear-writing",
+  "title": "Clear Writing Without Jargon",
+  "subtitle": "Write crisp emails, docs, and messages that people actually read and act on.",
+  "category": "Communication & Writing",
+  "language": "en",
+  "estimatedMinutes": 14,
+  "nodes": [
+    {
+      "id": "subject-verb-core",
+      "title": "1. Who does + What they do",
+      "summary": "The backbone of every clear sentence. Spot this first to avoid awkward punctuation.",
+      "minutes": 2,
+      "requires": [],
+      "position": { "col": 0, "row": 1 },
+      "levels": {
+        "intuition": "Every clear sentence answers two simple questions: WHO is acting, and WHAT are they doing.\n\nNo matter how long the sentence gets, find that core pair first: [Subject] + [Verb].",
+        "analogy": "Think of a train: the engine is 'Who acts' and the first car is 'The action'. Dropping a wall (a single comma) between them derails the sentence.",
+        "practice": "Trim the extra middle detail below to spot the true core of the sentence.",
+        "deep": "Direct order (Subject + Verb + Object) needs no comma between its main parts. If you insert an aside in the middle, wrap it in TWO commas."
+      },
+      "widget": {
+        "type": "text-trimmer",
+        "title": "Finding the sentence core",
+        "instruction": "Click the yellow filler blocks to strip middle clutter and see 'Who + Action':",
+        "segments": [
+          { "text": "The new payment engine", "bloat": false },
+          { "text": "which the platform team tested on Friday", "bloat": true },
+          { "text": "cut checkout failures", "bloat": false },
+          { "text": "in a very significant way", "bloat": true },
+          { "text": "by 40%.", "bloat": false }
+        ],
+        "cleanNote": "See? The core is: 'The new payment engine cut checkout failures by 40%.'"
+      },
+      "checkpoint": {
+        "scenario": "A teammate wrote: \"The credit risk committee at headquarters, approved the change today.\" What needs fixing?",
+        "options": [
+          "Change \"approved\" to \"approving\".",
+          "Remove the comma after \"headquarters\" because it separates the subject from its verb.",
+          "Add another comma after \"approved\"."
+        ],
+        "answer": 1,
+        "explanation": "The core is 'The committee approved'. Even with a long subject, never place a single comma before the verb."
+      }
+    },
+    {
+      "id": "comma-meaning",
+      "title": "2. Commas That Flip Meaning",
+      "summary": "Forget 'pause to breathe': learn where a single comma reverses what you meant.",
+      "minutes": 3,
+      "requires": ["subject-verb-core"],
+      "position": { "col": 1, "row": 0 },
+      "levels": {
+        "intuition": "Commas don't mark breathing pauses — they mark structure and intent.\n\nUse commas to: (1) separate list items, (2) address someone ('Hi, Sam'), (3) wrap side notes, and (4) prevent ambiguity.",
+        "analogy": "A comma is a traffic sign inside a sentence: without it, traffic flows straight; with it, you change who is being addressed.",
+        "practice": "Toggle the comma below and watch the meaning flip.",
+        "deep": "Always set off direct address with commas: 'Good morning, Ana' and 'Thanks, team'."
+      },
+      "widget": {
+        "type": "comma-toggle",
+        "title": "Comma Meaning Lab",
+        "instruction": "Click the dots between words to add or remove a comma and watch the meaning change:",
+        "words": ["Let's", "eat", "kids"],
+        "initialActive": [],
+        "meanings": {
+          "": "No comma: it sounds like the kids are on the menu!",
+          "1": "Comma before 'kids' ('Let's eat, kids'): now you are inviting the kids to dinner!"
+        },
+        "fallbackMeaning": "Try placing a single comma right before 'kids' to see the flip."
+      },
+      "checkpoint": {
+        "scenario": "You are messaging your teammate Carlos on Slack. Which line is punctuated properly?",
+        "options": [
+          "Hey Carlos can you review this?",
+          "Hey, Carlos can you review, this?",
+          "Hey, Carlos, can you review this?"
+        ],
+        "answer": 2,
+        "explanation": "When addressing someone by name, isolate their name with commas: 'Hey, Carlos, ...'."
+      }
+    },
+    {
+      "id": "common-confusions",
+      "title": "3. Affect/Effect, Its/It's & More",
+      "summary": "Kill the most common workplace writing mix-ups with 1-second swap tests.",
+      "minutes": 3,
+      "requires": ["subject-verb-core"],
+      "position": { "col": 1, "row": 2 },
+      "levels": {
+        "intuition": "You don't need to memorize grammar textbooks — just keep a 1-second replacement test in your pocket for each pair.",
+        "analogy": "Like testing a battery with a remote: swap in the test word and see right away if it fits.",
+        "practice": "Click each pair below to practice the quick swap test.",
+        "deep": "Keep contractions consistent in docs and double-check homophones ('their/there/they're', 'then/than') before sending."
+      },
+      "widget": {
+        "type": "word-swap",
+        "title": "1-Second Swap Tests",
+        "instruction": "Pick a pair to see the quick rule:",
+        "cases": [
+          {
+            "label": "Affect vs. Effect",
+            "example": "This bug will AFFECT users. The EFFECT was a 10% drop.",
+            "logic": "Action (verb) = Affect. Result (noun) = Effect. (Think: Affect = Action, Effect = End result)."
+          },
+          {
+            "label": "Its vs. It's",
+            "example": "IT'S fast because ITS cache stays warm.",
+            "logic": "Try expanding to 'IT IS': if it fits, use IT'S. Possession ('belonging to it') = ITS (no apostrophe)."
+          },
+          {
+            "label": "Then vs. Than",
+            "example": "Run tests, THEN deploy. Faster THAN yesterday.",
+            "logic": "Time/sequence = THEN. Comparison = THAN."
+          },
+          {
+            "label": "Fewer vs. Less",
+            "example": "FEWER errors today, LESS latency overall.",
+            "logic": "Countable items (errors, users) = FEWER. Uncountable mass (time, water, latency) = LESS."
+          }
+        ]
+      },
+      "checkpoint": {
+        "scenario": "Pick the correct sentence: \"_____ clear that _____ new cache handles _____ requests faster.\"",
+        "options": [
+          "Its / it's / fewer",
+          "It's / its / more",
+          "It's / it's / less"
+        ],
+        "answer": 1,
+        "explanation": "'It is clear' -> 'It's'. 'Belonging to it' -> 'its'. And 'more' fits the context cleanly."
+      }
+    },
+    {
+      "id": "active-voice",
+      "title": "4. Active Voice & Direct Verbs",
+      "summary": "Replace foggy passive phrasing with clear ownership and action.",
+      "minutes": 2,
+      "requires": ["comma-meaning", "common-confusions"],
+      "position": { "col": 2, "row": 1 },
+      "levels": {
+        "intuition": "Passive voice hides who did what ('The bug was fixed'). Active voice names the owner and uses a strong verb ('Elena fixed the bug').",
+        "analogy": "Passive voice is like saying 'A glass got broken' instead of 'I dropped the glass.'",
+        "practice": "Watch out for zombie nouns like 'make a decision' (just write 'decide') or 'conduct an analysis' (just write 'analyze').",
+        "deep": "Passive voice is only useful when the actor genuinely doesn't matter or is unknown ('The server was restarted at 3 AM')."
+      },
+      "checkpoint": {
+        "scenario": "Which sentence is clearest in a status update?",
+        "options": [
+          "An investigation is currently being conducted regarding the timeout.",
+          "The backend team is investigating the checkout timeout.",
+          "The timeout had an investigation done on it."
+        ],
+        "answer": 1,
+        "explanation": "Active voice names who owns the work ('The backend team') and uses a direct verb ('is investigating')."
+      }
+    },
+    {
+      "id": "pyramid-principle",
+      "title": "5. Lead With the Ask",
+      "summary": "Put your conclusion or request in line 1 so busy readers reply faster.",
+      "minutes": 2,
+      "requires": ["active-voice"],
+      "position": { "col": 3, "row": 0 },
+      "levels": {
+        "intuition": "Don't make readers scroll through 3 paragraphs of backstory to find out what you need.\n\nPut the ask, deadline, and decision in the very first sentence — then add supporting context below.",
+        "analogy": "Like a news headline: tell the outcome first, then give the details for anyone who wants them.",
+        "practice": "Use bullet points whenever you list 3 or more items, risks, or next steps.",
+        "deep": "This 'Bottom Line Up Front' (BLUF) structure is standard in executive memos and engineering RFCs."
+      },
+      "checkpoint": {
+        "scenario": "You need IT to grant dashboard access by 3 PM. Which opener gets the fastest reply?",
+        "options": [
+          "Hi team, I hope you are doing well. Lately I've been working on monthly numbers...",
+          "Hi team! Please grant @marlon read access to the Sales Dashboard by 3 PM today so we can close the monthly report.",
+          "I am having a complex issue since yesterday and wanted to check availability."
+        ],
+        "answer": 1,
+        "explanation": "It states the ask, username, deadline, and reason in two crisp lines."
+      }
+    },
+    {
+      "id": "trim-the-fluff",
+      "title": "6. Trim Corporate Fluff",
+      "summary": "Cut filler phrases in half without losing politeness.",
+      "minutes": 2,
+      "requires": ["active-voice"],
+      "position": { "col": 3, "row": 2 },
+      "levels": {
+        "intuition": "Clear writing isn't rude — respecting the reader's time is the highest form of politeness.\n\nStrip empty warm-up phrases ('I am writing to kindly inform you that...') and get straight to the point.",
+        "analogy": "If your message were a food delivery, the reader wants to open the box and see the meal — not unwrap 4 layers of bubble wrap.",
+        "practice": "Click the bloated phrases below to trim a corporate email down to its crisp core.",
+        "deep": "5-second pre-send checklist: (1) Ask in line 1? (2) Paragraphs under 4 lines? (3) Every word earning its spot?"
+      },
+      "widget": {
+        "type": "text-trimmer",
+        "title": "Corporate Email Trimmer",
+        "instruction": "Click the highlighted filler phrases to make this message crisp and professional:",
+        "segments": [
+          { "text": "I am writing to kindly inform you that", "bloat": true },
+          { "text": "we need budget approval", "bloat": false },
+          { "text": "for the aforementioned Q4 campaign", "bloat": true },
+          { "text": "by Friday at 4 PM", "bloat": false },
+          { "text": "to keep the launch on track.", "bloat": false },
+          { "text": "Please do not hesitate to reach out at your earliest convenience.", "bloat": true }
+        ],
+        "cleanNote": "Clean result: 'We need budget approval by Friday at 4 PM to keep the launch on track.' Same respect, 3x faster to read!"
+      },
+      "checkpoint": {
+        "scenario": "Which closing is clearest and most actionable?",
+        "options": [
+          "Thanking you in advance for your kind and prompt attention to this matter.",
+          "Please reply with 'Approved' by Thursday 2 PM so we can ship on Friday.",
+          "Best regards and warmest wishes for a productive week ahead."
+        ],
+        "answer": 1,
+        "explanation": "A clear call to action with a deadline removes guesswork."
+      }
+    }
+  ]
+}

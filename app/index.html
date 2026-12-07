@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Map-Anything — Aprenda Qualquer Coisa por Mapas Vivos</title>
+  <meta name="description" content="Learn anything through interactive skill maps: programming logic, SQL, Git, fraud detection, personal finance, and clear writing — on Web and Rust Desktop." />
+  <meta property="og:title" content="Map-Anything — Learn Anything Through Interactive Maps" />
+  <meta property="og:description" content="Turn any topic into an interactive skill tree with analogies, hands-on widgets, and progressive challenges." />
+  <title>Map-Anything — Learn Anything Through Interactive Maps</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -12,46 +15,46 @@
       <span class="brand-badge">M</span>
       <div>
         <h1>Map-Anything</h1>
-        <p class="tagline">Aprenda qualquer coisa por mapas vivos</p>
+        <p class="tagline">Learn anything through interactive skill maps</p>
       </div>
     </div>
 
     <div class="map-controls">
       <label class="select-wrap">
-        <span>Mapa:</span>
-        <select id="map-selector" aria-label="Escolher mapa"></select>
+        <span>Map:</span>
+        <select id="map-selector" aria-label="Select map"></select>
       </label>
 
-      <div class="progress-pill" title="Seu progresso neste mapa">
+      <div class="progress-pill" title="Your progress in this map">
         <div class="progress-track">
           <div id="progress-fill" class="progress-fill"></div>
         </div>
         <span id="progress-text">0/0</span>
       </div>
 
-      <button id="btn-create-map" class="btn btn-accent" type="button">+ Criar mapa</button>
-      <button id="btn-next" class="btn btn-primary" type="button">Próximo passo</button>
-      <button id="btn-free-mode" class="btn btn-ghost" type="button" aria-pressed="false" title="Permitir abrir qualquer bolinha sem esperar pré-requisitos">
-        Modo livre: Off
+      <button id="btn-create-map" class="btn btn-accent" type="button">+ Create map</button>
+      <button id="btn-next" class="btn btn-primary" type="button">Next step</button>
+      <button id="btn-free-mode" class="btn btn-ghost" type="button" aria-pressed="false" title="Unlock all nodes without completing prerequisites">
+        Free mode: Off
       </button>
-      <button id="btn-reset" class="btn btn-ghost" type="button" title="Limpar progresso deste mapa">
-        Resetar
+      <button id="btn-reset" class="btn btn-ghost" type="button" title="Reset progress for this map">
+        Reset
       </button>
     </div>
   </header>
 
   <main class="workspace">
-    <section class="canvas-panel" aria-label="Mapa interativo">
+    <section class="canvas-panel" aria-label="Interactive map">
       <div class="map-banner">
         <div>
-          <span id="map-category" class="category-chip">Categoria</span>
-          <h2 id="map-title">Carregando mapa...</h2>
+          <span id="map-category" class="category-chip">Category</span>
+          <h2 id="map-title">Loading map...</h2>
           <p id="map-subtitle"></p>
         </div>
         <div class="legend">
-          <span class="legend-item"><i class="dot dot-mastered"></i> Dominado</span>
-          <span class="legend-item"><i class="dot dot-available"></i> Liberado</span>
-          <span class="legend-item"><i class="dot dot-locked"></i> Trancado</span>
+          <span class="legend-item"><i class="dot dot-mastered"></i> Mastered</span>
+          <span class="legend-item"><i class="dot dot-available"></i> Unlocked</span>
+          <span class="legend-item"><i class="dot dot-locked"></i> Locked</span>
         </div>
       </div>
 
@@ -62,52 +65,52 @@
         </div>
 
         <div class="zoom-toolbar">
-          <button id="zoom-in" type="button" title="Aproximar">+</button>
-          <button id="zoom-out" type="button" title="Afastar">−</button>
-          <button id="zoom-fit" type="button" title="Centralizar mapa">Ajustar</button>
+          <button id="zoom-in" type="button" title="Zoom in">+</button>
+          <button id="zoom-out" type="button" title="Zoom out">−</button>
+          <button id="zoom-fit" type="button" title="Fit to view">Fit</button>
         </div>
       </div>
     </section>
 
-    <aside id="node-drawer" class="drawer empty" aria-label="Detalhes da etapa">
+    <aside id="node-drawer" class="drawer empty" aria-label="Step details">
       <div id="drawer-empty" class="drawer-empty">
         <div class="empty-icon">🧭</div>
-        <h3>Clique em uma bolinha azul para começar</h3>
+        <h3>Click a blue node to start</h3>
         <p>
-          Cada ponto do mapa traz a ideia sem tecniquês, uma analogia do dia a dia,
-          um teste interativo e um desafio de 15 segundos para destravar o próximo passo.
+          Each node gives you the core idea without jargon, an everyday analogy,
+          an interactive widget, and a 15-second challenge to unlock what comes next.
         </p>
-        <button id="btn-empty-start" class="btn btn-primary" type="button">Abrir primeira etapa</button>
+        <button id="btn-empty-start" class="btn btn-primary" type="button">Open first step</button>
       </div>
 
       <div id="drawer-content" class="drawer-content hidden">
         <div class="drawer-header">
           <div class="drawer-meta">
-            <span id="drawer-status" class="status-badge">Liberado</span>
+            <span id="drawer-status" class="status-badge">Unlocked</span>
             <span id="drawer-minutes" class="time-badge">~2 min</span>
           </div>
-          <button id="drawer-close" class="icon-btn" type="button" aria-label="Fechar painel">✕</button>
+          <button id="drawer-close" class="icon-btn" type="button" aria-label="Close panel">✕</button>
         </div>
 
-        <h2 id="drawer-title">Título</h2>
+        <h2 id="drawer-title">Title</h2>
         <p id="drawer-summary" class="drawer-summary"></p>
 
         <div id="locked-notice" class="locked-notice hidden">
-          <p><strong>Esta etapa ainda está trancada.</strong> Complete antes:</p>
+          <p><strong>This step is still locked.</strong> Complete first:</p>
           <div id="locked-prereqs" class="prereq-chips"></div>
         </div>
 
         <div id="lesson-body" class="lesson-body">
           <div class="tabs" role="tablist">
-            <button class="tab active" data-tab="intuition" role="tab" type="button">1. Intuição</button>
-            <button class="tab" data-tab="practice" role="tab" type="button">2. Na Prática</button>
-            <button class="tab" data-tab="deep" role="tab" type="button">3. Aprofundar</button>
+            <button class="tab active" data-tab="intuition" role="tab" type="button">1. Intuition</button>
+            <button class="tab" data-tab="practice" role="tab" type="button">2. Practice</button>
+            <button class="tab" data-tab="deep" role="tab" type="button">3. Deep Dive</button>
           </div>
 
           <section id="tab-intuition" class="tab-panel active">
             <p id="text-intuition" class="prose"></p>
             <div class="analogy-box">
-              <span class="analogy-label">Analogia do dia a dia</span>
+              <span class="analogy-label">Everyday Analogy</span>
               <p id="text-analogy"></p>
             </div>
           </section>
@@ -123,8 +126,8 @@
 
           <section class="checkpoint-box">
             <div class="checkpoint-head">
-              <h3>Desafio rápido para dominar</h3>
-              <span class="checkpoint-hint">Destrava as próximas etapas</span>
+              <h3>Quick challenge to master</h3>
+              <span class="checkpoint-hint">Unlocks next steps</span>
             </div>
             <p id="cp-scenario" class="cp-scenario"></p>
             <div id="cp-options" class="cp-options"></div>
@@ -139,69 +142,69 @@
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <span class="category-chip">Aprenda qualquer coisa</span>
-          <h2 id="creator-title">Criar mapa de aprendizagem</h2>
+          <span class="category-chip">Learn Anything</span>
+          <h2 id="creator-title">Create a learning map</h2>
         </div>
-        <button id="creator-close" class="icon-btn" type="button" aria-label="Fechar">✕</button>
+        <button id="creator-close" class="icon-btn" type="button" aria-label="Close">✕</button>
       </div>
 
       <div class="creator-form">
         <label class="field">
-          <span>Qual tema você quer aprender por completo?</span>
-          <input id="topic-input" type="text" placeholder="Ex: SQL do zero, Uso da vírgula, Investimentos, Docker..." />
+          <span>What topic do you want to learn?</span>
+          <input id="topic-input" type="text" placeholder="e.g. SQL from scratch, Comma mastery, Docker, Investing..." />
         </label>
 
         <div class="field-row">
           <label class="field">
-            <span>Seu nível atual</span>
+            <span>Current level</span>
             <select id="level-input">
-              <option value="iniciante">Iniciante (do zero)</option>
-              <option value="intermediario">Já conheço o básico</option>
-              <option value="pratico">Foco avançado / revisão</option>
+              <option value="beginner">Beginner (from scratch)</option>
+              <option value="intermediate">Know the basics</option>
+              <option value="advanced">Practical / deep review</option>
             </select>
           </label>
           <label class="field">
-            <span>Objetivo principal</span>
+            <span>Main goal</span>
             <select id="goal-input">
-              <option value="dia a dia e trabalho">Uso prático no trabalho / dia a dia</option>
-              <option value="provas e entrevistas">Provas, concursos ou entrevistas</option>
-              <option value="construir projeto">Construir um projeto real</option>
+              <option value="everyday work">Everyday &amp; work use</option>
+              <option value="exams and interviews">Exams &amp; interviews</option>
+              <option value="building a project">Building a real project</option>
             </select>
           </label>
         </div>
 
         <details class="api-box">
-          <summary>Gerar automático com sua chave de IA (opcional — OpenAI ou Gemini)</summary>
+          <summary>Auto-generate with your AI key (optional — OpenAI or Gemini)</summary>
           <div class="field-row" style="margin-top:10px">
             <label class="field">
-              <span>Provedor</span>
+              <span>Provider</span>
               <select id="provider-input">
                 <option value="gemini">Google Gemini (gemini-2.5-flash)</option>
                 <option value="openai">OpenAI (gpt-4o-mini)</option>
               </select>
             </label>
             <label class="field">
-              <span>API Key (salva só no seu navegador)</span>
-              <input id="apikey-input" type="password" placeholder="Cole sua chave..." />
+              <span>API Key (stored locally in your browser)</span>
+              <input id="apikey-input" type="password" placeholder="Paste your key..." />
             </label>
           </div>
           <button id="btn-ai-generate" class="btn btn-primary" type="button" style="margin-top:10px;width:100%">
-            Gerar e abrir mapa agora com IA
+            Generate &amp; open map with AI
           </button>
         </details>
 
         <div class="prompt-bridge">
           <div class="bridge-head">
-            <span><strong>Sem API Key?</strong> Gere grátis em qualquer chat de IA (ChatGPT, Claude, Gemini):</span>
-            <button id="btn-copy-prompt" class="btn btn-ghost" type="button">1. Copiar Prompt</button>
+            <span><strong>No API Key?</strong> Generate for free in any AI chat (ChatGPT, Claude, Gemini):</span>
+            <button id="btn-copy-prompt" class="btn btn-ghost" type="button">1. Copy Prompt</button>
           </div>
-          <textarea id="json-paste" rows="5" placeholder="2. Cole aqui o JSON que a IA gerou para abrir seu mapa na hora..."></textarea>
+          <textarea id="json-paste" rows="5" placeholder="2. Paste the JSON returned by the AI here to open your map..."></textarea>
           <div class="bridge-actions">
             <label class="check-inline">
               <input id="save-local-repo" type="checkbox" checked />
-              <span>Salvar também em <code>maps/</code> (quando rodando local)</span>
+              <span>Also save to <code>maps/</code> (when running locally)</span>
             </label>
-            <button id="btn-import-json" class="btn btn-accent" type="button">2. Abrir mapa</button>
+            <button id="btn-import-json" class="btn btn-accent" type="button">2. Open map</button>
           </div>
         </div>
 

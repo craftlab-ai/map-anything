@@ -31,4 +31,4 @@ fs.writeFileSync(
   'utf8'
 );
 
-console.log(`Build web estático gerado em dist-web/ (${maps.length} mapas).`);
+console.log(`Static web build generated in dist-web/ (${maps.length} maps).`);

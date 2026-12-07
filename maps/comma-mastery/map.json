@@ -1,0 +1,177 @@
+{
+  "id": "comma-mastery",
+  "title": "Comma Mastery: From Zero to Fluent",
+  "subtitle": "Master every real-world comma rule — from what is forbidden to complex sentences, without rote memorization.",
+  "category": "Communication & Writing",
+  "language": "en",
+  "estimatedMinutes": 14,
+  "nodes": [
+    {
+      "id": "forbidden-commas",
+      "title": "1. Where NEVER to Use a Comma",
+      "summary": "Never split a subject from its verb or a verb from its direct object with a single comma.",
+      "minutes": 2,
+      "requires": [],
+      "position": { "col": 0, "row": 1 },
+      "levels": {
+        "intuition": "Before learning where to add commas, learn where they are FORBIDDEN: never drop a single comma between WHO acts (subject) and the ACTION (verb).",
+        "analogy": "Like cutting a power cord right in the middle: it breaks the direct connection between the actor and the action.",
+        "practice": "Even when the subject is 15 words long, do not put a comma before the verb!",
+        "deep": "The only exception is when you insert an aside in the middle — which requires TWO commas (opening and closing), never just one."
+      },
+      "widget": {
+        "type": "text-trimmer",
+        "title": "Spotting the unbreakable core",
+        "instruction": "Click the middle aside to see that 'The branch manager' and 'approved' belong together with no single comma:",
+        "segments": [
+          { "text": "The branch manager", "bloat": false },
+          { "text": "who oversees corporate accounts", "bloat": true },
+          { "text": "approved the credit limit.", "bloat": false }
+        ],
+        "cleanNote": "Without the aside: 'The branch manager approved the credit limit.' — zero comma between subject and verb!"
+      },
+      "checkpoint": {
+        "scenario": "Which sentence is punctuated correctly?",
+        "options": [
+          "The quarterly financial reports for Q3, were delivered today.",
+          "The quarterly financial reports for Q3 were delivered today.",
+          "The quarterly financial, reports for Q3 were delivered today."
+        ],
+        "answer": 1,
+        "explanation": "Never separate a subject ('The quarterly financial reports for Q3') from its verb ('were delivered')."
+      }
+    },
+    {
+      "id": "lists-and-fanboys",
+      "title": "2. Lists & Independent Clauses",
+      "summary": "Separate list items and know when to put a comma before 'and' or 'but'.",
+      "minutes": 3,
+      "requires": ["forbidden-commas"],
+      "position": { "col": 1, "row": 0 },
+      "levels": {
+        "intuition": "In lists, commas separate 3+ items: 'milk, bread, and eggs'.\n\nBefore 'and' or 'but', use a comma when BOTH sides could stand alone as complete sentences (each has its own subject + verb).",
+        "analogy": "If one person does both actions, no comma needed. If a second complete sentence starts after 'and/but', the comma marks the handoff.",
+        "practice": "Compare: 'Maria entered and sat down' (no comma) vs. 'Maria entered, and John left' (comma before 'and').",
+        "deep": "FANBOYS (For, And, Nor, But, Or, Yet, So) all follow this exact rule when joining two complete independent clauses."
+      },
+      "checkpoint": {
+        "scenario": "Where is the comma before 'and' used properly?",
+        "options": [
+          "The server crashed, and restarted.",
+          "The data team built the dashboard, and leadership approved the budget.",
+          "We bought apples, bananas, and, oranges."
+        ],
+        "answer": 1,
+        "explanation": "Both 'The data team built the dashboard' and 'leadership approved the budget' are complete sentences, so a comma goes before 'and'."
+      }
+    },
+    {
+      "id": "direct-address-asides",
+      "title": "3. Direct Address & Mid-Sentence Asides",
+      "summary": "Isolate names ('Hi, Sam') and wrap non-essential explanations in paired commas.",
+      "minutes": 2,
+      "requires": ["forbidden-commas"],
+      "position": { "col": 1, "row": 2 },
+      "levels": {
+        "intuition": "1) Whenever you address someone directly by name or title, set it off with commas: 'Good morning, Carlos'.\n2) Whenever you add a non-essential explanation in the middle, wrap it in TWO commas: 'Python, a popular language, powers many data pipelines'.",
+        "analogy": "Paired commas work like parentheses: if you delete everything between them, the sentence still reads cleanly.",
+        "practice": "Test the classic example below to see how one comma changes everything.",
+        "deep": "If the clause is essential to identify which person/thing you mean ('Students who study pass'), do NOT add commas."
+      },
+      "widget": {
+        "type": "comma-toggle",
+        "title": "Save Grandma!",
+        "instruction": "Click the dot before 'Grandma' to see how a comma changes the meaning:",
+        "words": ["Let's", "eat", "Grandma"],
+        "initialActive": [],
+        "meanings": {
+          "": "Without a comma: it sounds like Grandma is dinner!",
+          "1": "With a comma ('Let's eat, Grandma'): now you are calling Grandma to the table!"
+        },
+        "fallbackMeaning": "Place a single comma right before 'Grandma' to see the difference."
+      },
+      "checkpoint": {
+        "scenario": "Which sentence properly wraps the mid-sentence explanation?",
+        "options": [
+          "Docker, a container tool is widely used in production.",
+          "Docker a container tool, is widely used in production.",
+          "Docker, a container tool, is widely used in production."
+        ],
+        "answer": 2,
+        "explanation": "The non-essential aside 'a container tool' needs both an opening and a closing comma."
+      }
+    },
+    {
+      "id": "introductory-phrases",
+      "title": "4. Introductory Phrases",
+      "summary": "Place a comma after time, location, or conditional openers at the start.",
+      "minutes": 3,
+      "requires": ["lists-and-fanboys", "direct-address-asides"],
+      "position": { "col": 2, "row": 0 },
+      "levels": {
+        "intuition": "When you open a sentence with a condition ('If it rains,'), a time frame ('Last Tuesday,'), or a transition ('However,'), put a comma before the main clause starts.",
+        "analogy": "You set the stage first — the comma signals that the stage is set and the main action is starting.",
+        "practice": "Examples: 'After the deployment, latency dropped.' / 'If you need help, ping me.'",
+        "deep": "For very short openers (1–2 words like 'Today we shipped'), the comma is optional; for longer openers, always include it."
+      },
+      "checkpoint": {
+        "scenario": "Which email opener is punctuated best?",
+        "options": [
+          "During yesterday's afternoon meeting we decided to adjust the timeline.",
+          "During yesterday's afternoon meeting, we decided to adjust the timeline.",
+          "During yesterday's, afternoon meeting we decided to adjust the timeline."
+        ],
+        "answer": 1,
+        "explanation": "'During yesterday's afternoon meeting' is a long introductory phrase and takes a comma right after it."
+      }
+    },
+    {
+      "id": "transitions-contrast",
+      "title": "5. Transitions & Contrast Words",
+      "summary": "Punctuate 'however', 'therefore', 'for example', and 'but' cleanly.",
+      "minutes": 3,
+      "requires": ["lists-and-fanboys", "direct-address-asides"],
+      "position": { "col": 2, "row": 2 },
+      "levels": {
+        "intuition": "Words like 'however', 'therefore', and 'for example' are set off by commas when they open or interrupt a sentence.\n\nRemember: 'but' takes a comma BEFORE it when joining two complete clauses, never after it.",
+        "analogy": "Think of them as turn signals telling the reader the argument is pivoting.",
+        "practice": "Example: 'The feature works; however, it needs tests.' or 'The feature works, but it needs tests.'",
+        "deep": "Never join two complete sentences with just a comma and 'however' ('It failed, however we fixed it' — use a semicolon or period before 'however')."
+      },
+      "checkpoint": {
+        "scenario": "Choose the 100% correct sentence:",
+        "options": [
+          "The design is great but, it takes too long to load.",
+          "The design is great, but it takes too long to load.",
+          "The design is great, but, it takes too long to load."
+        ],
+        "answer": 1,
+        "explanation": "Put the comma BEFORE 'but' (joining two complete clauses), never after 'but'."
+      }
+    },
+    {
+      "id": "final-comma-review",
+      "title": "6. Full Paragraph Check",
+      "summary": "Combine every rule to punctuate a real-world paragraph with confidence.",
+      "minutes": 2,
+      "requires": ["introductory-phrases", "transitions-contrast"],
+      "position": { "col": 3, "row": 1 },
+      "levels": {
+        "intuition": "When reviewing real writing, check 4 things: (1) didn't split subject & verb? (2) wrapped direct address/asides? (3) comma after long openers? (4) comma before FANBOYS joining two full sentences?",
+        "analogy": "It is your pre-flight checklist before hitting Send.",
+        "practice": "If a sentence needs 5+ commas to stay clear, splitting it into two shorter sentences is often even better.",
+        "deep": "Clean punctuation disappears — readers focus 100% on your ideas instead of tripping over your phrasing."
+      },
+      "checkpoint": {
+        "scenario": "Which paragraph is punctuated cleanly?",
+        "options": [
+          "Hi Ana, on Monday morning, the sales report, which was pending, was approved, and the payout will arrive tomorrow.",
+          "Hi Ana on Monday morning the sales report which was pending was approved and the payout will arrive tomorrow.",
+          "Hi Ana, on Monday morning, the sales report which was pending, was approved, and, the payout will arrive tomorrow."
+        ],
+        "answer": 0,
+        "explanation": "Direct address ('Hi Ana,'), opener ('on Monday morning,'), paired commas (', which was pending,'), and comma before ', and' joining two full sentences."
+      }
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "id": "banking-fraud-detection",
+  "title": "Banking Fraud Detection in Practice",
+  "subtitle": "How banks balance security, Machine Learning, and customer experience in milliseconds.",
+  "category": "Data, AI & Banking",
+  "language": "en",
+  "estimatedMinutes": 10,
+  "nodes": [
+    {
+      "id": "cat-and-mouse",
+      "title": "1. The Cat-and-Mouse Game",
+      "summary": "Why fraud is not an ordinary classification problem — and what happens when you over-block.",
+      "minutes": 2,
+      "requires": [],
+      "position": { "col": 0, "row": 1 },
+      "levels": {
+        "intuition": "A bank processes thousands of transactions per minute, and less than 1% are usually fraud. The real challenge isn't just catching scammers — it is NOT blocking legitimate customers buying groceries or traveling.",
+        "analogy": "Like airport security: if you search 100% of bags for 30 minutes, nobody boards; if you check nothing, risk explodes.",
+        "practice": "In fraud, mistakes have two different price tags: missing fraud costs the transaction amount; blocking a good customer can make them abandon your card forever.",
+        "deep": "Unlike email spam, fraudsters actively adapt. As soon as a bank closes one loophole, attackers shift timing, amounts, or channels within hours."
+      },
+      "checkpoint": {
+        "scenario": "A fraud system blocked 100% of fraud this month, but also blocked 15% of legitimate purchases from top customers. Is this system good?",
+        "options": [
+          "Yes, the only goal is zero fraud at any cost.",
+          "No, excessive friction destroys revenue and causes good customers to churn.",
+          "Yes, as long as customers can call support later to unblock."
+        ],
+        "answer": 1,
+        "explanation": "Fraud prevention is always a financial trade-off between fraud loss (false negatives) and customer friction (false positives)."
+      }
+    },
+    {
+      "id": "rules-vs-ml",
+      "title": "2. Fixed Rules vs. Machine Learning",
+      "summary": "When a simple 'IF amount > $5,000' is enough and when you need ML.",
+      "minutes": 2,
+      "requires": ["cat-and-mouse"],
+      "position": { "col": 1, "row": 0 },
+      "levels": {
+        "intuition": "Fixed rules ('block after 5 wrong PIN attempts') are fast, transparent, and great for obvious attacks.\n\nMachine Learning shines when dozens of subtle signals combine (time of day + new device + typing cadence + historical profile).",
+        "analogy": "Fixed rules are like 'No entry without a badge' signs. Machine Learning is a seasoned security guard noticing 10 small behavioral clues at once.",
+        "practice": "Mature banks combine both: hard rules stop obvious threats and enforce compliance; ML models output a risk score (0 to 1000).",
+        "deep": "Crucially, business rules allow instant reaction the minute a brand-new scam appears — long before enough labeled data exists to retrain an ML model."
+      },
+      "checkpoint": {
+        "scenario": "A brand-new scam emerged 20 minutes ago using a specific link pattern and odd amount ($499.90). What is the fastest defense while collecting data?",
+        "options": [
+          "Wait 3 months to gather examples and retrain the neural network.",
+          "Deploy a temporary rule paired with an extra verification step (biometrics/OTP).",
+          "Shut down all instant payments until next quarter."
+        ],
+        "answer": 1,
+        "explanation": "Agile rules + step-up authentication protect the bank immediately while data feeds the next ML training cycle."
+      }
+    },
+    {
+      "id": "false-positives",
+      "title": "3. The Threshold Trade-off",
+      "summary": "Simulate the tug-of-war between blocked fraud and approved good customers.",
+      "minutes": 3,
+      "requires": ["rules-vs-ml"],
+      "position": { "col": 1, "row": 2 },
+      "levels": {
+        "intuition": "A risk model doesn't output 'fraud' or 'safe' — it outputs a probability (e.g. 72% risk).\n\nBusiness strategy sets the cutoffs: above 80% auto-decline, 50%–80% ask for biometric verification.",
+        "analogy": "Like tuning car alarm sensitivity: too sensitive, it goes off in the wind; too loose, it stays silent when a window breaks.",
+        "practice": "Drag the slider below to feel the direct trade-off between protection and false blocks.",
+        "deep": "That is why banks use step-up authentication in gray zones: instead of declining outright, they ask for a quick selfie or app push, cutting false positives without opening the gate."
+      },
+      "widget": {
+        "type": "tradeoff-slider",
+        "title": "Fraud Strictness Simulator",
+        "instruction": "Adjust filter strictness and watch both metrics react:",
+        "sliderLabel": "Auto-block strictness",
+        "min": 10,
+        "max": 95,
+        "initial": 55,
+        "metricA": "Fraud blocked",
+        "metricB": "Good customers approved smoothly",
+        "invertA": false,
+        "invertB": true,
+        "lowText": "Loose filter: almost no customer is bothered, but scammers slip through easily.",
+        "midText": "Balanced zone: strong fraud capture using step-up verification in gray areas.",
+        "highText": "Paranoid filter: stops nearly all fraud, but blocks real purchases and floods support."
+      },
+      "checkpoint": {
+        "scenario": "For a medium-risk transaction (60% score), what is usually the smartest action without ruining UX?",
+        "options": [
+          "Cancel the card immediately without warning.",
+          "Ask for a quick extra check (face ID or app push confirmation).",
+          "Approve silently and hope it isn't fraud."
+        ],
+        "answer": 1,
+        "explanation": "Step-up verification confirms the real owner in seconds while stopping fraudsters who lack biometrics."
+      }
+    },
+    {
+      "id": "realtime-signals",
+      "title": "4. Millisecond Signals",
+      "summary": "How the system decides before the card terminal approves or the transfer leaves.",
+      "minutes": 2,
+      "requires": ["rules-vs-ml"],
+      "position": { "col": 2, "row": 0 },
+      "levels": {
+        "intuition": "On a card swipe or instant transfer, the model has under 100 milliseconds to decide. It cannot run a heavy query against a historical data warehouse — features must live in fast memory.",
+        "analogy": "Like a cashier who knows prices by heart instead of flipping through a 500-page catalog for every item.",
+        "practice": "High-value real-time signals: velocity (3 transfers in 40 seconds), brand-new device, impossible travel (NYC and Miami in 10 minutes), and newly opened recipient accounts.",
+        "deep": "In data engineering, this requires low-latency Feature Stores (such as Redis) combining sliding-window counters (5m, 1h, 24h) with customer history."
+      },
+      "checkpoint": {
+        "scenario": "Why are counters like 'number of transfers in the last 5 minutes' stored in fast in-memory cache rather than a slow Data Warehouse?",
+        "options": [
+          "Because Data Warehouses don't support integers.",
+          "Because payment authorization requires a response in milliseconds.",
+          "Because caches store data for 10 years."
+        ],
+        "answer": 1,
+        "explanation": "In real-time payments, exceeding ~100–200ms causes timeouts and a terrible checkout experience."
+      }
+    },
+    {
+      "id": "production-drift",
+      "title": "5. Models in Production & Drift",
+      "summary": "Why yesterday's model goes blind tomorrow — and how to close the feedback loop.",
+      "minutes": 2,
+      "requires": ["false-positives", "realtime-signals"],
+      "position": { "col": 3, "row": 1 },
+      "levels": {
+        "intuition": "Shipping a model is never the finish line. Behavior shifts (Black Friday, new scams, economic changes) degrade accuracy — known as Data Drift.\n\nWorse, fraud labels ('chargebacks') arrive days or weeks after the purchase.",
+        "analogy": "Like driving while looking through a rearview mirror delayed by 15 days: you must watch live telemetry today so you don't react too late.",
+        "practice": "Monitor daily: approval rate, score distribution shifts, and recent disputes by channel.",
+        "deep": "Watch out for selection bias when retraining: if you auto-blocked a transaction, you may never know for sure whether it was fraud or legitimate — mature teams reserve a small controlled slice for exploration/auditing."
+      },
+      "checkpoint": {
+        "scenario": "During Black Friday week, late-night shopping tripled and the model started blocking far more legitimate customers. What happened?",
+        "options": [
+          "Customer behavior shifted temporarily (Data Drift), confusing the model's normal baseline.",
+          "Browser JavaScript deleted the model weights.",
+          "Screen resolution changed."
+        ],
+        "answer": 0,
+        "explanation": "Strong seasonal events like Black Friday shift average ticket, timing, and frequency, requiring active monitoring and recalibration."
+      }
+    }
+  ]
+}

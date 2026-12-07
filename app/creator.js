@@ -17,21 +17,21 @@ export function saveCustomMap(mapData) {
 }
 
 export function buildMapPrompt(topic, level, goal) {
-  const slug = slugify(topic) || 'meu-mapa';
-  return `Crie um mapa de aprendizagem completo em JSON válido (apenas o JSON, sem texto fora) sobre: "${topic}".
-Público/Nível: ${level}. Objetivo: ${goal}. Idioma: pt-BR.
+  const slug = slugify(topic) || 'my-map';
+  return `Create a complete learning map in valid JSON (only JSON, no surrounding text) about: "${topic}".
+Audience/Level: ${level}. Goal: ${goal}. Language: en.
 
-Regras obrigatórias do JSON:
-- Campos raiz: "id" ("${slug}"), "title", "subtitle", "category", "language" ("pt-BR"), "estimatedMinutes" (número), "nodes" (array com 5 a 7 etapas cobrindo o tema por completo do básico ao prático).
-- Cada item em "nodes" deve ter:
-  - "id": slug único (ex: "etapa-1")
-  - "title": título curto (ex: "1. Conceito base")
-  - "summary": resumo em 1 frase
-  - "minutes": número (2 ou 3)
-  - "requires": array de ids anteriores (ao menos 1 nó inicial com [])
-  - "position": { "col": 0..3, "row": 0..2 } sem sobrepor nós na mesma coluna/linha
+Required JSON rules:
+- Root fields: "id" ("${slug}"), "title", "subtitle", "category", "language" ("en"), "estimatedMinutes" (number), "nodes" (array of 5 to 7 steps covering the topic from fundamentals to practice).
+- Each item in "nodes" must have:
+  - "id": unique slug (e.g. "step-1")
+  - "title": short title (e.g. "1. Core concept")
+  - "summary": 1-sentence summary
+  - "minutes": number (2 or 3)
+  - "requires": array of prerequisite node ids (at least 1 root node with [])
+  - "position": { "col": 0..3, "row": 0..2 } without overlapping nodes
   - "levels": { "intuition": "...", "analogy": "...", "practice": "...", "deep": "..." }
-  - "widget": opcional, usando um destes tipos: "word-swap" (com cases: [{label, example, logic}]), "text-trimmer" (com segments: [{text, bloat}], cleanNote), "comma-toggle" (com words, initialActive, meanings), "tradeoff-slider" (com sliderLabel, metricA, metricB, lowText, midText, highText) ou "logic-sim" (com scenarios: [{label, code, output, why}]).
+  - "widget": optional, using one of: "word-swap" (cases: [{label, example, logic}]), "text-trimmer" (segments: [{text, bloat}], cleanNote), "comma-toggle" (words, initialActive, meanings), "tradeoff-slider" (sliderLabel, metricA, metricB, lowText, midText, highText), or "logic-sim" (scenarios: [{label, code, output, why}]).
   - "checkpoint": { "scenario": "...", "options": ["...", "...", "..."], "answer": 0, "explanation": "..." }`;
 }
 
@@ -49,13 +49,13 @@ export function parseAndValidateMap(rawText) {
   }
 
   if (!data.id || !data.title || !Array.isArray(data.nodes) || data.nodes.length < 2) {
-    throw new Error('O JSON precisa ter "id", "title" e pelo menos 2 etapas em "nodes" (ou uma árvore com "title" e "children").');
+    throw new Error('JSON must include "id", "title", and at least 2 steps in "nodes" (or a tree with "title" and "children").');
   }
 
   const ids = new Set(data.nodes.map((n) => n.id));
   for (const node of data.nodes) {
     if (!node.id || !node.title) {
-      throw new Error(`Etapa "${node.id || '?'}" está sem "id" ou "title".`);
+      throw new Error(`Step "${node.id || '?'}" is missing "id" or "title".`);
     }
     if (!node.levels) {
       node.levels = defaultLevels(node.title, data.title);
@@ -65,7 +65,7 @@ export function parseAndValidateMap(rawText) {
     }
     for (const dep of node.requires || []) {
       if (!ids.has(dep)) {
-        throw new Error(`Etapa "${node.id}" aponta para pré-requisito inexistente "${dep}".`);
+        throw new Error(`Step "${node.id}" points to unknown prerequisite "${dep}".`);
       }
     }
   }
@@ -74,34 +74,34 @@ export function parseAndValidateMap(rawText) {
 
 function defaultLevels(nodeTitle, mapTitle) {
   return {
-    intuition: `Conceito-chave de ${mapTitle}: "${nodeTitle}". Entenda o papel desta etapa dentro do tema antes de avançar para os próximos ramos.`,
-    analogy: `Pense em "${nodeTitle}" como uma peça conectada do quebra-cabeça de ${mapTitle}: cada etapa anterior prepara o terreno para esta.`,
-    practice: `Revise os subtemas ligados a "${nodeTitle}" e tente explicar com suas próprias palavras para alguém em 30 segundos.`,
-    deep: `Aprofunde conectando "${nodeTitle}" com os conceitos seguintes do mapa e buscando exemplos reais da área.`
+    intuition: `Key concept in ${mapTitle}: "${nodeTitle}". Understand its role before moving to the next branches.`,
+    analogy: `Think of "${nodeTitle}" as a connected puzzle piece in ${mapTitle}: each previous step prepares you for this one.`,
+    practice: `Review the subtopics under "${nodeTitle}" and try explaining it in your own words in 30 seconds.`,
+    deep: `Go deeper by connecting "${nodeTitle}" to the next concepts in the map and looking up real-world examples.`
   };
 }
 
 function defaultCheckpoint(nodeTitle) {
   return {
-    scenario: `Você revisou "${nodeTitle}" e está pronto para destravar as próximas etapas deste ramo?`,
+    scenario: `Have you reviewed "${nodeTitle}" and are you ready to unlock the next steps in this branch?`,
     options: [
-      `Sim, entendi a função de "${nodeTitle}" e quero avançar.`,
-      'Ainda não — preciso reler a aba Intuição.'
+      `Yes, I understand "${nodeTitle}" and want to move forward.`,
+      'Not yet — I want to re-read the Intuition tab.'
     ],
     answer: 0,
-    explanation: `Etapa "${nodeTitle}" concluída! As conexões seguintes foram liberadas.`
+    explanation: `Step "${nodeTitle}" completed! Connected steps are now unlocked.`
   };
 }
 
 function convertTreeToMap(tree) {
-  const rootTitle = String(tree.title || 'Novo Mapa').trim();
-  const mapId = slugify(rootTitle) || 'mapa-personalizado';
+  const rootTitle = String(tree.title || 'New Map').trim();
+  const mapId = slugify(rootTitle) || 'custom-map';
   const nodes = [];
   const usedIds = new Set();
   let nextLeafRow = 0;
 
   function uniqueId(title, fallbackIndex) {
-    const base = slugify(title) || `etapa-${fallbackIndex}`;
+    const base = slugify(title) || `step-${fallbackIndex}`;
     let candidate = base;
     let suffix = 2;
     while (usedIds.has(candidate)) {
@@ -112,14 +112,14 @@ function convertTreeToMap(tree) {
   }
 
   function walk(item, depth, parentId) {
-    const title = String(item.title || `Etapa ${nodes.length + 1}`).trim();
+    const title = String(item.title || `Step ${nodes.length + 1}`).trim();
     const id = uniqueId(title, nodes.length + 1);
     const children = Array.isArray(item.children) ? item.children : [];
 
     const childTitles = children.map((c) => c.title).filter(Boolean);
     const summary = childTitles.length
-      ? `Abrange: ${childTitles.slice(0, 3).join(', ')}${childTitles.length > 3 ? '...' : ''}`
-      : `Tópico essencial dentro de ${rootTitle}.`;
+      ? `Covers: ${childTitles.slice(0, 3).join(', ')}${childTitles.length > 3 ? '...' : ''}`
+      : `Essential topic within ${rootTitle}.`;
 
     const index = nodes.length;
     nodes.push({
@@ -148,15 +148,15 @@ function convertTreeToMap(tree) {
   walk(tree, 0, null);
 
   if (nodes.length < 2) {
-    throw new Error('A árvore precisa ter pelo menos 2 itens.');
+    throw new Error('The tree must have at least 2 items.');
   }
 
   return {
     id: mapId,
     title: rootTitle,
-    subtitle: `Mapa de aprendizagem gerado a partir da estrutura de ${rootTitle} (${nodes.length} etapas).`,
-    category: 'Mapa Personalizado',
-    language: 'pt-BR',
+    subtitle: `Learning map generated from the structure of ${rootTitle} (${nodes.length} steps).`,
+    category: 'Custom Map',
+    language: 'en',
     estimatedMinutes: nodes.length * 2,
     nodes
   };
@@ -172,7 +172,7 @@ async function generateWithGemini(apiKey, prompt) {
       generationConfig: { responseMimeType: 'application/json' }
     })
   });
-  if (!res.ok) throw new Error(`Erro Gemini (${res.status}). Verifique sua API key.`);
+  if (!res.ok) throw new Error(`Gemini error (${res.status}). Check your API key.`);
   const json = await res.json();
   return json.candidates?.[0]?.content?.parts?.[0]?.text || '';
 }
@@ -190,7 +190,7 @@ async function generateWithOpenAI(apiKey, prompt) {
       messages: [{ role: 'user', content: prompt }]
     })
   });
-  if (!res.ok) throw new Error(`Erro OpenAI (${res.status}). Verifique sua API key.`);
+  if (!res.ok) throw new Error(`OpenAI error (${res.status}). Check your API key.`);
   const json = await res.json();
   return json.choices?.[0]?.message?.content || '';
 }
@@ -258,31 +258,31 @@ export function initCreator(onMapReady) {
   btnCopyPrompt.addEventListener('click', async () => {
     const topic = topicInput.value.trim();
     if (!topic) {
-      showStatus('err', 'Digite primeiro o tema que você quer aprender.');
+      showStatus('err', 'Enter the topic you want to learn first.');
       topicInput.focus();
       return;
     }
     const prompt = buildMapPrompt(topic, levelInput.value, goalInput.value);
     try {
       await navigator.clipboard.writeText(prompt);
-      showStatus('ok', 'Prompt copiado! Cole no ChatGPT, Claude ou Gemini e depois cole o JSON devolvido na caixa abaixo.');
+      showStatus('ok', 'Prompt copied! Paste it into ChatGPT, Claude, or Gemini, then paste the returned JSON below.');
     } catch {
       jsonPaste.value = prompt;
-      showStatus('info', 'Não foi possível copiar automaticamente — o prompt foi colocado na caixa abaixo para você copiar.');
+      showStatus('info', 'Could not copy automatically — the prompt has been placed in the box below.');
     }
   });
 
   btnImportJson.addEventListener('click', async () => {
     const raw = jsonPaste.value.trim();
     if (!raw) {
-      showStatus('err', 'Cole o JSON gerado pela IA antes de clicar em Abrir mapa.');
+      showStatus('err', 'Paste the JSON generated by the AI before clicking Open map.');
       return;
     }
     try {
       const mapData = parseAndValidateMap(raw);
       await persistAndOpen(mapData);
     } catch (err) {
-      showStatus('err', `JSON inválido: ${err.message}`);
+      showStatus('err', `Invalid JSON: ${err.message}`);
     }
   });
 
@@ -290,17 +290,17 @@ export function initCreator(onMapReady) {
     const topic = topicInput.value.trim();
     const apiKey = apikeyInput.value.trim();
     if (!topic) {
-      showStatus('err', 'Digite o tema que você quer aprender.');
+      showStatus('err', 'Enter the topic you want to learn.');
       return;
     }
     if (!apiKey) {
-      showStatus('err', 'Informe sua API key ou use o botão "1. Copiar Prompt" logo abaixo (gratuito).');
+      showStatus('err', 'Enter your API key or use "1. Copy Prompt" below (free).');
       return;
     }
     try {
       localStorage.setItem(API_KEY_STORAGE, apiKey);
       btnAiGen.disabled = true;
-      showStatus('info', 'Gerando seu mapa completo com IA...');
+      showStatus('info', 'Generating your complete learning map with AI...');
       const prompt = buildMapPrompt(topic, levelInput.value, goalInput.value);
       const raw =
         providerInput.value === 'openai'

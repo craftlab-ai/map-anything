@@ -139,7 +139,7 @@ function selectNode(nodeId) {
 
   els.drawerStatus.className = `status-badge ${nodeState}`;
   els.drawerStatus.textContent =
-    nodeState === 'mastered' ? '✅ Dominado' : nodeState === 'available' ? '🔵 Liberado' : '🔒 Trancado';
+    nodeState === 'mastered' ? '✅ Mastered' : nodeState === 'available' ? '🔵 Unlocked' : '🔒 Locked';
   els.drawerMinutes.textContent = `~${node.minutes || 2} min`;
   els.drawerTitle.textContent = node.title;
   els.drawerSummary.textContent = node.summary;
@@ -155,7 +155,7 @@ function selectNode(nodeId) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'prereq-chip';
-      btn.textContent = `Ir para: ${depNode.title}`;
+      btn.textContent = `Go to: ${depNode.title}`;
       btn.addEventListener('click', () => selectNode(depId));
       els.lockedPrereqs.appendChild(btn);
     });
@@ -201,14 +201,14 @@ function renderCheckpoint(node) {
         state.mastered.add(node.id);
         saveMastered();
         els.cpFeedback.className = 'cp-feedback ok';
-        els.cpFeedback.textContent = `✅ Correto! ${cp.explanation}`;
+        els.cpFeedback.textContent = `✅ Correct! ${cp.explanation}`;
         els.drawerStatus.className = 'status-badge mastered';
-        els.drawerStatus.textContent = '✅ Dominado';
+        els.drawerStatus.textContent = '✅ Mastered';
         renderGraph();
       } else {
         btn.classList.add('wrong');
         els.cpFeedback.className = 'cp-feedback err';
-        els.cpFeedback.textContent = 'Quase! Releia a dica na aba "Intuição" ou teste no bloco "Na Prática" e tente outra opção.';
+        els.cpFeedback.textContent = 'Close! Check the "Intuition" tab or test the "Practice" widget, then try another option.';
       }
     });
 
@@ -217,7 +217,7 @@ function renderCheckpoint(node) {
 
   if (alreadyMastered) {
     els.cpFeedback.className = 'cp-feedback ok';
-    els.cpFeedback.textContent = `✅ Etapa já dominada! ${cp.explanation}`;
+    els.cpFeedback.textContent = `✅ Already mastered! ${cp.explanation}`;
   }
 }
 
@@ -237,7 +237,7 @@ function refreshSelector() {
   state.maps.forEach((m) => {
     const opt = document.createElement('option');
     opt.value = m.id;
-    opt.textContent = `${m.title} (${m.nodes.length} etapas)`;
+    opt.textContent = `${m.title} (${m.nodes.length} steps)`;
     els.selector.appendChild(opt);
   });
 }
@@ -265,7 +265,7 @@ async function init() {
     setMap(newMap.id);
   });
 
-  const preferred = state.maps.find((m) => m.id === 'logica-programacao')?.id || state.maps[0]?.id;
+  const preferred = state.maps.find((m) => m.id === 'programming-logic')?.id || state.maps[0]?.id;
   if (preferred) setMap(preferred);
 }
 
@@ -277,7 +277,7 @@ els.drawerClose.addEventListener('click', closeDrawer);
 els.btnFree.addEventListener('click', () => {
   state.freeMode = !state.freeMode;
   els.btnFree.setAttribute('aria-pressed', String(state.freeMode));
-  els.btnFree.textContent = `Modo livre: ${state.freeMode ? 'On' : 'Off'}`;
+  els.btnFree.textContent = `Free mode: ${state.freeMode ? 'On' : 'Off'}`;
   if (state.selectedNodeId) selectNode(state.selectedNodeId);
   else renderGraph();
 });

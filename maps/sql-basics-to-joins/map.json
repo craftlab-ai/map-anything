@@ -1,0 +1,187 @@
+{
+  "id": "sql-basics-to-joins",
+  "title": "SQL from Zero to JOINs",
+  "subtitle": "Query, filter, aggregate, and join real database tables without memorizing syntax.",
+  "category": "Data & Engineering",
+  "language": "en",
+  "estimatedMinutes": 15,
+  "nodes": [
+    {
+      "id": "select-from",
+      "title": "1. SELECT & FROM (Picking columns)",
+      "summary": "Ask for the exact columns you need from a table.",
+      "minutes": 2,
+      "requires": [],
+      "position": { "col": 0, "row": 1 },
+      "levels": {
+        "intuition": "SQL works like placing an order at a counter: SELECT says WHICH columns you want to see; FROM says WHICH table they live in.",
+        "analogy": "Imagine a 50-column spreadsheet: instead of downloading everything, you ask only for 'name' and 'amount' from the 'sales' tab.",
+        "practice": "Avoid `SELECT *` on huge tables — requesting only needed columns makes queries dramatically faster.",
+        "deep": "In modern columnar warehouses (BigQuery, DuckDB, Snowflake), selecting fewer columns directly reduces query cost."
+      },
+      "widget": {
+        "type": "logic-sim",
+        "title": "SELECT * vs. Specific Columns",
+        "instruction": "Compare the two queries below:",
+        "scenarios": [
+          {
+            "label": "Only what you need",
+            "code": "SELECT customer, total\nFROM orders;",
+            "output": "Returns 2 columns (fast & cheap)",
+            "why": "Reads only the data required for the report."
+          },
+          {
+            "label": "SELECT * (everything)",
+            "code": "SELECT *\nFROM orders;",
+            "output": "Pulls all 45 columns from disk",
+            "why": "Wastes memory, network, and scan budget."
+          }
+        ]
+      },
+      "checkpoint": {
+        "scenario": "You only need `email` and `city` from the `customers` table. Which query is right?",
+        "options": [
+          "FROM customers SELECT email, city;",
+          "SELECT email, city FROM customers;",
+          "SELECT * WHERE email, city;"
+        ],
+        "answer": 1,
+        "explanation": "Standard SQL starts with SELECT (columns) followed by FROM (table)."
+      }
+    },
+    {
+      "id": "where-filters",
+      "title": "2. WHERE (Filtering rows)",
+      "summary": "Keep only the rows that match your conditions.",
+      "minutes": 2,
+      "requires": ["select-from"],
+      "position": { "col": 1, "row": 0 },
+      "levels": {
+        "intuition": "While SELECT picks columns, WHERE picks which ROWS enter the result.",
+        "analogy": "It is a spreadsheet filter: 'show only orders over $100 placed in NY'.",
+        "practice": "Use AND when all rules must match, and OR when any one rule is enough.",
+        "deep": "Watch out when mixing AND with OR: always wrap OR conditions in parentheses, e.g. `WHERE status = 'paid' AND (state = 'NY' OR state = 'CA')`."
+      },
+      "widget": {
+        "type": "logic-sim",
+        "title": "Combining filters",
+        "instruction": "Compare AND vs. IN:",
+        "scenarios": [
+          {
+            "label": "Filter with AND",
+            "code": "SELECT id, amount FROM sales\nWHERE amount > 100 AND state = 'NY';",
+            "output": "Only NY sales over 100",
+            "why": "Both conditions must be true at the same time."
+          },
+          {
+            "label": "Filter with IN",
+            "code": "SELECT id, amount FROM sales\nWHERE state IN ('NY', 'CA', 'TX');",
+            "output": "Sales from any of those 3 states",
+            "why": "IN replaces messy chains of OR cleanly."
+          }
+        ]
+      },
+      "checkpoint": {
+        "scenario": "You want customers with `age >= 18` AND `status = 'active'`. Which clause fits?",
+        "options": [
+          "WHERE age >= 18 OR status = 'active'",
+          "WHERE age >= 18 AND status = 'active'",
+          "SELECT age >= 18 FROM customers"
+        ],
+        "answer": 1,
+        "explanation": "AND requires both conditions to be true on the same row."
+      }
+    },
+    {
+      "id": "group-by",
+      "title": "3. GROUP BY (Summarizing data)",
+      "summary": "Count, sum, and average metrics by category, city, or month.",
+      "minutes": 3,
+      "requires": ["where-filters"],
+      "position": { "col": 1, "row": 2 },
+      "levels": {
+        "intuition": "Whenever you want total sales PER state or order count PER day, you group matching rows with GROUP BY.",
+        "analogy": "Just like an Excel Pivot Table: put 'State' in rows and 'Sum of Amount' in values.",
+        "practice": "Golden rule: every column in SELECT that isn't inside `SUM()`, `COUNT()`, or `AVG()` must appear in `GROUP BY`.",
+        "deep": "To filter AFTER aggregating (e.g. 'only states with over $10k in sales'), use `HAVING`, not `WHERE`."
+      },
+      "checkpoint": {
+        "scenario": "Which query returns total sales per category?",
+        "options": [
+          "SELECT category, SUM(amount) FROM sales GROUP BY category;",
+          "SELECT category, SUM(amount) FROM sales WHERE category;",
+          "SELECT SUM(amount) FROM sales;"
+        ],
+        "answer": 0,
+        "explanation": "GROUP BY category creates one bucket per category to compute SUM(amount)."
+      }
+    },
+    {
+      "id": "joins-tables",
+      "title": "4. JOIN (Combining tables)",
+      "summary": "Match orders with customer details using a shared key.",
+      "minutes": 3,
+      "requires": ["where-filters", "group-by"],
+      "position": { "col": 2, "row": 1 },
+      "levels": {
+        "intuition": "In a clean database, customers live in one table and orders live in another. JOIN stitches them together via `customer_id`.",
+        "analogy": "Like VLOOKUP / XLOOKUP in Excel, except built to handle millions of rows at once.",
+        "practice": "`INNER JOIN` keeps only rows that match on both sides; `LEFT JOIN` keeps every row from the left table even without an order.",
+        "deep": "Always check if the join key has duplicates on the right side — otherwise your sums can silently multiply!"
+      },
+      "widget": {
+        "type": "logic-sim",
+        "title": "INNER JOIN vs. LEFT JOIN",
+        "instruction": "Compare results when some customers never bought:",
+        "scenarios": [
+          {
+            "label": "INNER JOIN",
+            "code": "SELECT c.name, o.amount\nFROM customers c\nINNER JOIN orders o ON o.customer_id = c.id;",
+            "output": "Only customers who placed an order",
+            "why": "Customers without orders are dropped."
+          },
+          {
+            "label": "LEFT JOIN",
+            "code": "SELECT c.name, o.amount\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id;",
+            "output": "All customers (amount is NULL if no order)",
+            "why": "Great for finding signed-up users who never purchased."
+          }
+        ]
+      },
+      "checkpoint": {
+        "scenario": "You want to list ALL registered users, including those who have never placed an order. Which JOIN do you use?",
+        "options": [
+          "INNER JOIN",
+          "LEFT JOIN (with users on the left)",
+          "GROUP BY"
+        ],
+        "answer": 1,
+        "explanation": "LEFT JOIN preserves every row from the left table even when there is no match on the right."
+      }
+    },
+    {
+      "id": "order-limit",
+      "title": "5. ORDER BY, LIMIT & CTEs",
+      "summary": "Sort rankings, cap output size, and keep complex queries readable with WITH.",
+      "minutes": 3,
+      "requires": ["joins-tables"],
+      "position": { "col": 3, "row": 1 },
+      "levels": {
+        "intuition": "`ORDER BY amount DESC` sorts highest-to-lowest, and `LIMIT 10` returns only the top 10.\n\n`WITH` (CTEs) lets you name intermediate steps so your query reads cleanly top-to-bottom.",
+        "analogy": "A CTE (`WITH`) is like prepping ingredients in labeled bowls before cooking the final dish.",
+        "practice": "Always add `LIMIT` when exploring an unfamiliar table for the first time.",
+        "deep": "Logical SQL execution order is: FROM -> JOIN -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY -> LIMIT."
+      },
+      "checkpoint": {
+        "scenario": "How do you fetch the 5 most expensive items from `products`?",
+        "options": [
+          "SELECT * FROM products ORDER BY price DESC LIMIT 5;",
+          "SELECT * FROM products ORDER BY price ASC LIMIT 5;",
+          "SELECT TOP 5 FROM products GROUP BY price;"
+        ],
+        "answer": 0,
+        "explanation": "DESC sorts from highest to lowest price, and LIMIT 5 caps the result to 5 rows."
+      }
+    }
+  ]
+}

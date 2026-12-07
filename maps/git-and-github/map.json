@@ -1,0 +1,149 @@
+{
+  "id": "git-and-github",
+  "title": "Git & GitHub in Practice",
+  "subtitle": "Version code without fear: commits, branches, merges, resolving conflicts, and Pull Requests.",
+  "category": "Technology & Programming",
+  "language": "en",
+  "estimatedMinutes": 12,
+  "nodes": [
+    {
+      "id": "snapshots-commit",
+      "title": "1. Working Tree, Stage & Commit",
+      "summary": "Understand the 3 stages an edit goes through before becoming permanent history.",
+      "minutes": 2,
+      "requires": [],
+      "position": { "col": 0, "row": 1 },
+      "levels": {
+        "intuition": "Git doesn't just store loose diffs — it takes snapshots of your project.\n\nFirst you edit files; then you pick what goes into the snapshot (`git add`); finally you seal it with a message (`git commit`).",
+        "analogy": "Think of packing a box: editing is arranging items; `git add` puts chosen items in the box; `git commit` tapes it shut with a label.",
+        "practice": "Write short, clear commit messages explaining WHAT changed (e.g. `fix: handle uppercase email on login`).",
+        "deep": "Running `git status` before any command prevents 90% of terminal surprises."
+      },
+      "widget": {
+        "type": "logic-sim",
+        "title": "Daily Git cycle",
+        "instruction": "See what each command does:",
+        "scenarios": [
+          {
+            "label": "Complete flow",
+            "code": "git status\ngit add app/login.js\ngit commit -m \"fix: validate email\"",
+            "output": "Snapshot saved to local history",
+            "why": "Only the staged file was included in the commit."
+          },
+          {
+            "label": "Forgot git add",
+            "code": "git commit -m \"fix: validate email\"",
+            "output": "nothing added to commit",
+            "why": "Without staging via `git add`, commit has nothing to save."
+          }
+        ]
+      },
+      "checkpoint": {
+        "scenario": "You edited 3 files, but only want to save 1 of them in the next commit. Which command stages just that file?",
+        "options": [
+          "git push app.js",
+          "git add app.js",
+          "git branch app.js"
+        ],
+        "answer": 1,
+        "explanation": "`git add` places only the selected changes into the staging area."
+      }
+    },
+    {
+      "id": "branches",
+      "title": "2. Branches (Parallel timelines)",
+      "summary": "Build a new feature safely without breaking the main codebase.",
+      "minutes": 2,
+      "requires": ["snapshots-commit"],
+      "position": { "col": 1, "row": 0 },
+      "levels": {
+        "intuition": "The `main` branch is your stable source of truth. Creating a branch (`git switch -c feat/checkout`) opens a parallel timeline to experiment safely.",
+        "analogy": "Like duplicating a document to draft big edits before updating the official copy.",
+        "practice": "Never develop big features directly on `main` in team projects — use one branch per task.",
+        "deep": "Under the hood, a Git branch is just a lightweight pointer to a specific commit."
+      },
+      "checkpoint": {
+        "scenario": "Which command creates and immediately switches to a new branch named `feat/search`?",
+        "options": [
+          "git switch -c feat/search",
+          "git commit -m feat/search",
+          "git clone feat/search"
+        ],
+        "answer": 0,
+        "explanation": "`git switch -c` (or `git checkout -b`) creates the branch and switches to it right away."
+      }
+    },
+    {
+      "id": "remote-push-pull",
+      "title": "3. Remote: Push, Pull & Fetch",
+      "summary": "Sync your machine with GitHub without overwriting teammates' work.",
+      "minutes": 3,
+      "requires": ["snapshots-commit"],
+      "position": { "col": 1, "row": 2 },
+      "levels": {
+        "intuition": "`git push` uploads your local commits to GitHub. `git pull` downloads new commits from GitHub and merges them into your local branch.",
+        "analogy": "`push` sends your updates to the cloud; `pull` downloads and integrates what others uploaded.",
+        "practice": "If `git push` is rejected because someone pushed earlier, run `git pull` first (never `push --force` on `main`).",
+        "deep": "`git fetch` downloads remote updates so you can inspect them without touching your local files yet."
+      },
+      "checkpoint": {
+        "scenario": "You ran `git push` and GitHub warned that the remote has newer commits you don't have locally. What should you do?",
+        "options": [
+          "Run `git push --force` on `main`.",
+          "Run `git pull` to fetch and integrate remote changes before pushing.",
+          "Delete the `.git` folder."
+        ],
+        "answer": 1,
+        "explanation": "`git pull` brings in remote commits and integrates them safely into your history."
+      }
+    },
+    {
+      "id": "merge-conflicts",
+      "title": "4. Merges & Conflicts without panic",
+      "summary": "What a merge conflict actually is and how to resolve it in 30 seconds.",
+      "minutes": 3,
+      "requires": ["branches", "remote-push-pull"],
+      "position": { "col": 2, "row": 1 },
+      "levels": {
+        "intuition": "A conflict isn't a Git crash — it is Git asking you to choose because two branches edited the EXACT same line differently.\n\nIt marks `<<<<<<<` (yours) and `>>>>>>>` (theirs) so you decide what to keep.",
+        "analogy": "Two editors rewrote the same paragraph at once; the system asks which version should stay.",
+        "practice": "After editing and removing `<<<<<<<`, `=======`, and `>>>>>>>`, save the file, run `git add`, and `git commit`.",
+        "deep": "Small, frequent commits drastically reduce the chance of painful merge conflicts."
+      },
+      "checkpoint": {
+        "scenario": "After manually resolving a merge conflict in `app.js`, what completes the merge?",
+        "options": [
+          "Just closing the editor.",
+          "Running `git add app.js` and then `git commit`.",
+          "Running `git init` again."
+        ],
+        "answer": 1,
+        "explanation": "You must mark the file as resolved (`git add`) and finish the merge with `git commit`."
+      }
+    },
+    {
+      "id": "pull-requests",
+      "title": "5. Pull Requests & Code Review",
+      "summary": "Propose changes to a team or contribute to open-source repositories.",
+      "minutes": 2,
+      "requires": ["merge-conflicts"],
+      "position": { "col": 3, "row": 1 },
+      "levels": {
+        "intuition": "A Pull Request (PR) is a formal proposal on GitHub: 'My branch is ready — please review it before merging into `main`.'\n\nAutomated CI checks and code reviews happen right there.",
+        "analogy": "It is the final editorial review before publishing an article.",
+        "practice": "In every PR, explain **what changed**, **why it changed**, and **how you tested it**.",
+        "deep": "To contribute to someone else's repo, you **Fork** it, push a branch to your fork, and open a PR back to the upstream repo."
+      },
+      "checkpoint": {
+        "scenario": "What is the best practice when opening a Pull Request on GitHub?",
+        "options": [
+          "Bundle 5,000 unrelated lines with no description.",
+          "Keep the PR focused on one clear task, with passing tests and a concise description.",
+          "Merge without running tests."
+        ],
+        "answer": 1,
+        "explanation": "Small, well-scoped PRs get reviewed faster and are far less likely to break `main`."
+      }
+    }
+  ]
+}

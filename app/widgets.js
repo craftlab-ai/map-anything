@@ -8,7 +8,7 @@ export function renderWidget(container, widget) {
 
   const title = document.createElement('h4');
   title.className = 'widget-title';
-  title.textContent = widget.title || 'Teste na prática';
+  title.textContent = widget.title || 'Try it yourself';
 
   const instruction = document.createElement('p');
   instruction.className = 'widget-instruction';
@@ -38,7 +38,7 @@ function mountCommaToggle(container, widget) {
 
   function updateResult() {
     const key = Array.from(activeSlots).sort((a, b) => a - b).join(',');
-    const meaning = widget.meanings?.[key] || widget.fallbackMeaning || 'Experimente outra combinação de vírgula para comparar o sentido.';
+    const meaning = widget.meanings?.[key] || widget.fallbackMeaning || 'Try another comma placement to compare the meaning.';
     result.textContent = meaning;
   }
 
@@ -52,7 +52,7 @@ function mountCommaToggle(container, widget) {
       slot.type = 'button';
       slot.className = 'comma-slot' + (activeSlots.has(index) ? ' active' : '');
       slot.textContent = activeSlots.has(index) ? ',' : '·';
-      slot.title = 'Clique para colocar ou tirar vírgula';
+      slot.title = 'Click to add or remove a comma';
       slot.addEventListener('click', () => {
         if (activeSlots.has(index)) {
           activeSlots.delete(index);
@@ -90,10 +90,10 @@ function mountWordSwap(container, widget) {
     if (!current) return;
     result.innerHTML = '';
     const line1 = document.createElement('div');
-    line1.innerHTML = `<strong>Frase:</strong> ${escapeHtml(current.example)}`;
+    line1.innerHTML = `<strong>Sentence:</strong> ${escapeHtml(current.example)}`;
     const line2 = document.createElement('div');
     line2.style.marginTop = '6px';
-    line2.innerHTML = `<strong>Teste lógico:</strong> ${escapeHtml(current.logic)}`;
+    line2.innerHTML = `<strong>Rule of thumb:</strong> ${escapeHtml(current.logic)}`;
     result.append(line1, line2);
   }
 
@@ -124,11 +124,11 @@ function mountTextTrimmer(container, widget) {
 
   function updateSummary() {
     if (removed.size === 0) {
-      result.textContent = `Existem ${bloatTotal} excessos destacados. Clique neles para limpar o texto.`;
+      result.textContent = `There are ${bloatTotal} highlighted fillers. Click them to trim the sentence.`;
     } else if (removed.size < bloatTotal) {
-      result.textContent = `Você cortou ${removed.size} de ${bloatTotal} excessos. Continue enxugando!`;
+      result.textContent = `Removed ${removed.size} of ${bloatTotal} fillers. Keep trimming!`;
     } else {
-      result.textContent = widget.cleanNote || 'Texto limpo! Direto ao ponto, sem perder nenhuma informação.';
+      result.textContent = widget.cleanNote || 'Clean text! Straight to the point without losing meaning.';
     }
   }
 
@@ -186,20 +186,20 @@ function mountTradeoffSlider(container, widget) {
 
   function update() {
     const v = Number(range.value);
-    label.textContent = `${widget.sliderLabel || 'Nível'}: ${v}%`;
+    label.textContent = `${widget.sliderLabel || 'Level'}: ${v}%`;
 
     const aVal = Math.round(widget.invertA ? 100 - v : v);
     const bVal = Math.round(widget.invertB ? 100 - v : v);
 
-    cardA.innerHTML = `<span>${escapeHtml(widget.metricA || 'Métrica A')}</span><strong>${aVal}%</strong>`;
-    cardB.innerHTML = `<span>${escapeHtml(widget.metricB || 'Métrica B')}</span><strong>${bVal}%</strong>`;
+    cardA.innerHTML = `<span>${escapeHtml(widget.metricA || 'Metric A')}</span><strong>${aVal}%</strong>`;
+    cardB.innerHTML = `<span>${escapeHtml(widget.metricB || 'Metric B')}</span><strong>${bVal}%</strong>`;
 
     if (v < 30) {
-      result.textContent = widget.lowText || 'Configuração permissiva.';
+      result.textContent = widget.lowText || 'Permissive setting.';
     } else if (v > 75) {
-      result.textContent = widget.highText || 'Configuração restritiva.';
+      result.textContent = widget.highText || 'Strict setting.';
     } else {
-      result.textContent = widget.midText || 'Equilíbrio moderado.';
+      result.textContent = widget.midText || 'Balanced setting.';
     }
   }
 
@@ -225,7 +225,7 @@ function mountLogicSim(container, widget) {
     const cur = scenarios[selected];
     if (!cur) return;
     codeBox.textContent = cur.code;
-    result.innerHTML = `<strong>Saída:</strong> ${escapeHtml(cur.output)}<br><span style="color:#57534e">${escapeHtml(cur.why)}</span>`;
+    result.innerHTML = `<strong>Output:</strong> ${escapeHtml(cur.output)}<br><span style="color:#57534e">${escapeHtml(cur.why)}</span>`;
   }
 
   scenarios.forEach((sc, idx) => {

@@ -1,28 +1,28 @@
 ---
 name: map-anything
-description: Cria e valida novos mapas interativos de aprendizagem no padrão do repositório Map-Anything.
+description: Create and validate new interactive learning maps following the Map-Anything schema.
 ---
 
-# Como criar um novo mapa no Map-Anything
+# How to Create a New Map in Map-Anything
 
-Quando o usuário pedir um mapa para aprender qualquer assunto:
+When the user asks for a map to learn any topic:
 
-1. **Alinhar o foco (3 perguntas rápidas):**
-   - Qual é o nível atual do usuário (iniciante, intermediário, prático)?
-   - Qual é o objetivo real (dia a dia, prova, trabalho, projeto)?
-   - Idioma preferido (`pt-BR` ou `en`).
+1. **Align scope (3 quick questions):**
+   - What is the user's current level (beginner, intermediate, practical)?
+   - What is their real goal (work, exams, building a project)?
+   - Preferred language (`en` default, or `pt-BR`).
 
-2. **Desenhar a árvore de habilidades (DAG sem ciclos):**
-   - Crie de **5 a 8 etapas** conectadas por `requires` (ao menos 1 raiz com `requires: []`).
-   - Defina `position: { col, row }` para que as dependências fluam da esquerda (`col: 0`) para a direita sem sobreposição.
+2. **Design the skill tree (acyclic DAG):**
+   - Create **5 to 7 steps** connected via `requires` (at least 1 root with `requires: []`).
+   - Set `position: { col, row }` so dependencies flow left (`col: 0`) to right without overlapping.
 
-3. **Escrever cada nó com 3 camadas + prática:**
-   - `levels.intuition`: explicação clara em 2–4 linhas, sem jargão desnecessário.
-   - `levels.analogy`: analogia curta do cotidiano.
-   - `levels.practice`: erro comum ou aplicação real + `widget` interativo (`comma-toggle`, `word-swap`, `text-trimmer` ou `tradeoff-slider`).
-   - `levels.deep`: nuances, exceções ou detalhes avançados.
-   - `checkpoint`: 1 cenário de decisão real com `options`, `answer` (índice) e `explanation`.
+3. **Author each node with 3 layers + practice:**
+   - `levels.intuition`: clear explanation in 2–4 lines, zero jargon.
+   - `levels.analogy`: short everyday analogy.
+   - `levels.practice`: common mistake or real-world usage + interactive `widget` (`comma-toggle`, `word-swap`, `text-trimmer`, `tradeoff-slider`, or `logic-sim`).
+   - `levels.deep`: nuances, edge cases, or advanced trade-offs.
+   - `checkpoint`: 1 practical decision scenario with `options`, `answer` (index), and `explanation`.
 
-4. **Salvar e validar:**
-   - Salve em `maps/<slug>/map.json` (onde `<slug>` bate exatamente com o campo `id`).
-   - Execute `node core/verify.mjs` e corrija qualquer erro antes de abrir no navegador.
+4. **Save & validate:**
+   - Save at `maps/<slug>/map.json` (`id` must match `<slug>`).
+   - Run `node core/verify.mjs` and fix any errors before opening in the browser.
