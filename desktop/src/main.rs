@@ -51,16 +51,26 @@ fn embedded_app_file(rel: &str) -> Option<(&'static str, &'static str)> {
 
 fn load_all_maps(maps_dir: &Path) -> Vec<Value> {
     let mut maps = Vec::new();
-    let Ok(entries) = fs::read_dir(maps_dir) else {
-        return maps;
-    };
-    for entry in entries.flatten() {
-        let path = entry.path().join("map.json");
-        if path.is_file() {
-            if let Ok(raw) = fs::read_to_string(&path) {
-                if let Ok(val) = serde_json::from_str::<Value>(&raw) {
-                    maps.push(val);
+    if let Ok(entries) = fs::read_dir(maps_dir) {
+        for entry in entries.flatten() {
+            let path = entry.path().join("map.json");
+            if path.is_file() {
+                if let Ok(raw) = fs::read_to_string(&path) {
+                    if let Ok(val) = serde_json::from_str::<Value>(&raw) {
+                        maps.push(val);
+                    }
                 }
+            }
+        }
+    }
+    if maps.is_empty() {
+        for raw in [
+            include_str!("../../maps/logica-programacao/map.json"),
+            include_str!("../../maps/pt-sem-decoreba/map.json"),
+            include_str!("../../maps/fraude-bancaria/map.json"),
+        ] {
+            if let Ok(val) = serde_json::from_str::<Value>(raw) {
+                maps.push(val);
             }
         }
     }

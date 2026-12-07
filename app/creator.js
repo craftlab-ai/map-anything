@@ -43,14 +43,25 @@ export function parseAndValidateMap(rawText) {
     .trim();
 
   const data = JSON.parse(cleaned);
+
+  if (Array.isArray(data.children) && !Array.isArray(data.nodes)) {
+    return convertTreeToMap(data);
+  }
+
   if (!data.id || !data.title || !Array.isArray(data.nodes) || data.nodes.length < 2) {
-    throw new Error('O JSON precisa ter "id", "title" e pelo menos 2 etapas em "nodes".');
+    throw new Error('O JSON precisa ter "id", "title" e pelo menos 2 etapas em "nodes" (ou uma árvore com "title" e "children").');
   }
 
   const ids = new Set(data.nodes.map((n) => n.id));
   for (const node of data.nodes) {
-    if (!node.id || !node.title || !node.levels || !node.checkpoint) {
-      throw new Error(`Etapa "${node.id || '?'}" está incompleta (faltam levels ou checkpoint).`);
+    if (!node.id || !node.title) {
+      throw new Error(`Etapa "${node.id || '?'}" está sem "id" ou "title".`);
+    }
+    if (!node.levels) {
+      node.levels = defaultLevels(node.title, data.title);
+    }
+    if (!node.checkpoint) {
+      node.checkpoint = defaultCheckpoint(node.title);
     }
     for (const dep of node.requires || []) {
       if (!ids.has(dep)) {
@@ -59,6 +70,95 @@ export function parseAndValidateMap(rawText) {
     }
   }
   return data;
+}
+
+function defaultLevels(nodeTitle, mapTitle) {
+  return {
+    intuition: `Conceito-chave de ${mapTitle}: "${nodeTitle}". Entenda o papel desta etapa dentro do tema antes de avançar para os próximos ramos.`,
+    analogy: `Pense em "${nodeTitle}" como uma peça conectada do quebra-cabeça de ${mapTitle}: cada etapa anterior prepara o terreno para esta.`,
+    practice: `Revise os subtemas ligados a "${nodeTitle}" e tente explicar com suas próprias palavras para alguém em 30 segundos.`,
+    deep: `Aprofunde conectando "${nodeTitle}" com os conceitos seguintes do mapa e buscando exemplos reais da área.`
+  };
+}
+
+function defaultCheckpoint(nodeTitle) {
+  return {
+    scenario: `Você revisou "${nodeTitle}" e está pronto para destravar as próximas etapas deste ramo?`,
+    options: [
+      `Sim, entendi a função de "${nodeTitle}" e quero avançar.`,
+      'Ainda não — preciso reler a aba Intuição.'
+    ],
+    answer: 0,
+    explanation: `Etapa "${nodeTitle}" concluída! As conexões seguintes foram liberadas.`
+  };
+}
+
+function convertTreeToMap(tree) {
+  const rootTitle = String(tree.title || 'Novo Mapa').trim();
+  const mapId = slugify(rootTitle) || 'mapa-personalizado';
+  const nodes = [];
+  const rowCounterByCol = new Map();
+  const usedIds = new Set();
+
+  function uniqueId(title, fallbackIndex) {
+    let base = slugify(title) || `etapa-${fallbackIndex}`;
+    let candidate = base;
+    let suffix = 2;
+    while (usedIds.has(candidate)) {
+      candidate = `${base}-${suffix++}`;
+    }
+    usedIds.add(candidate);
+    return candidate;
+  }
+
+  function walk(item, depth, parentId) {
+    const title = String(item.title || `Etapa ${nodes.length + 1}`).trim();
+    const id = uniqueId(title, nodes.length + 1);
+    const col = depth;
+    const row = rowCounterByCol.get(col) || 0;
+    rowCounterByCol.set(col, row + 1);
+
+    const childTitles = Array.isArray(item.children)
+      ? item.children.map((c) => c.title).filter(Boolean)
+      : [];
+
+    const summary = childTitles.length
+      ? `Abrange: ${childTitles.slice(0, 3).join(', ')}${childTitles.length > 3 ? '...' : ''}`
+      : `Tópico essencial dentro de ${rootTitle}.`;
+
+    nodes.push({
+      id,
+      title,
+      summary,
+      minutes: 2,
+      requires: parentId ? [parentId] : [],
+      position: { col, row },
+      levels: defaultLevels(title, rootTitle),
+      checkpoint: defaultCheckpoint(title)
+    });
+
+    if (Array.isArray(item.children)) {
+      for (const child of item.children) {
+        walk(child, depth + 1, id);
+      }
+    }
+  }
+
+  walk(tree, 0, null);
+
+  if (nodes.length < 2) {
+    throw new Error('A árvore precisa ter pelo menos 2 itens.');
+  }
+
+  return {
+    id: mapId,
+    title: rootTitle,
+    subtitle: `Mapa de aprendizagem gerado a partir da estrutura de ${rootTitle} (${nodes.length} etapas).`,
+    category: 'Mapa Personalizado',
+    language: 'pt-BR',
+    estimatedMinutes: nodes.length * 2,
+    nodes
+  };
 }
 
 async function generateWithGemini(apiKey, prompt) {
