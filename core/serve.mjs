@@ -57,12 +57,39 @@ function serveStatic(res, baseDir, reqPath) {
   fs.createReadStream(fullPath).pipe(res);
 }
 
-const server = http.createServer((req, res) => {
+function readBody(req) {
+  return new Promise((resolve, reject) => {
+    let body = '';
+    req.on('data', (chunk) => {
+      body += chunk;
+      if (body.length > 1_000_000) reject(new Error('Payload too large'));
+    });
+    req.on('end', () => resolve(body));
+    req.on('error', reject);
+  });
+}
+
+const server = http.createServer(async (req, res) => {
   const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
   const pathname = decodeURIComponent(url.pathname);
 
-  if (pathname === '/api/maps') {
+  if (pathname === '/api/maps' && req.method === 'GET') {
     return sendJson(res, 200, { maps: loadAllMaps() });
+  }
+
+  if (pathname === '/api/maps' && req.method === 'POST') {
+    try {
+      const data = JSON.parse(await readBody(req));
+      if (!data.id || !/^[a-z0-9-]+$/.test(data.id) || !Array.isArray(data.nodes)) {
+        return sendJson(res, 400, { error: 'Invalid map payload' });
+      }
+      const targetDir = path.join(mapsDir, data.id);
+      fs.mkdirSync(targetDir, { recursive: true });
+      fs.writeFileSync(path.join(targetDir, 'map.json'), JSON.stringify(data, null, 2), 'utf8');
+      return sendJson(res, 201, { saved: data.id });
+    } catch (err) {
+      return sendJson(res, 400, { error: err.message });
+    }
   }
 
   if (pathname.startsWith('/maps/')) {

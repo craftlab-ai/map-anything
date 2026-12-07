@@ -1,5 +1,6 @@
 import { GraphRenderer } from './graph-renderer.js';
 import { renderWidget } from './widgets.js';
+import { initCreator, loadCustomMaps } from './creator.js';
 
 const STORAGE_PREFIX = 'map-anything:progress:';
 
@@ -231,6 +232,16 @@ function openNextRecommended() {
   if (first) selectNode(first.id);
 }
 
+function refreshSelector() {
+  els.selector.innerHTML = '';
+  state.maps.forEach((m) => {
+    const opt = document.createElement('option');
+    opt.value = m.id;
+    opt.textContent = `${m.title} (${m.nodes.length} etapas)`;
+    els.selector.appendChild(opt);
+  });
+}
+
 async function init() {
   let data;
   try {
@@ -241,14 +252,17 @@ async function init() {
     const res = await fetch('./maps/index.json');
     data = await res.json();
   }
-  state.maps = data.maps || [];
+  const serverMaps = data.maps || [];
+  const serverIds = new Set(serverMaps.map((m) => m.id));
+  const customMaps = loadCustomMaps().filter((m) => !serverIds.has(m.id));
+  state.maps = [...customMaps, ...serverMaps];
 
-  els.selector.innerHTML = '';
-  state.maps.forEach((m) => {
-    const opt = document.createElement('option');
-    opt.value = m.id;
-    opt.textContent = `${m.title} (${m.nodes.length} etapas)`;
-    els.selector.appendChild(opt);
+  refreshSelector();
+
+  initCreator((newMap) => {
+    state.maps = [newMap, ...state.maps.filter((m) => m.id !== newMap.id)];
+    refreshSelector();
+    setMap(newMap.id);
   });
 
   const preferred = state.maps.find((m) => m.id === 'logica-programacao')?.id || state.maps[0]?.id;

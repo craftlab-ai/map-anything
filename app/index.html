@@ -29,6 +29,7 @@
         <span id="progress-text">0/0</span>
       </div>
 
+      <button id="btn-create-map" class="btn btn-accent" type="button">+ Criar mapa</button>
       <button id="btn-next" class="btn btn-primary" type="button">Próximo passo</button>
       <button id="btn-free-mode" class="btn btn-ghost" type="button" aria-pressed="false" title="Permitir abrir qualquer bolinha sem esperar pré-requisitos">
         Modo livre: Off
@@ -133,6 +134,81 @@
       </div>
     </aside>
   </main>
+
+  <div id="creator-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="creator-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="category-chip">Aprenda qualquer coisa</span>
+          <h2 id="creator-title">Criar mapa de aprendizagem</h2>
+        </div>
+        <button id="creator-close" class="icon-btn" type="button" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="creator-form">
+        <label class="field">
+          <span>Qual tema você quer aprender por completo?</span>
+          <input id="topic-input" type="text" placeholder="Ex: SQL do zero, Uso da vírgula, Investimentos, Docker..." />
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Seu nível atual</span>
+            <select id="level-input">
+              <option value="iniciante">Iniciante (do zero)</option>
+              <option value="intermediario">Já conheço o básico</option>
+              <option value="pratico">Foco avançado / revisão</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Objetivo principal</span>
+            <select id="goal-input">
+              <option value="dia a dia e trabalho">Uso prático no trabalho / dia a dia</option>
+              <option value="provas e entrevistas">Provas, concursos ou entrevistas</option>
+              <option value="construir projeto">Construir um projeto real</option>
+            </select>
+          </label>
+        </div>
+
+        <details class="api-box">
+          <summary>Gerar automático com sua chave de IA (opcional — OpenAI ou Gemini)</summary>
+          <div class="field-row" style="margin-top:10px">
+            <label class="field">
+              <span>Provedor</span>
+              <select id="provider-input">
+                <option value="gemini">Google Gemini (gemini-2.5-flash)</option>
+                <option value="openai">OpenAI (gpt-4o-mini)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>API Key (salva só no seu navegador)</span>
+              <input id="apikey-input" type="password" placeholder="Cole sua chave..." />
+            </label>
+          </div>
+          <button id="btn-ai-generate" class="btn btn-primary" type="button" style="margin-top:10px;width:100%">
+            Gerar e abrir mapa agora com IA
+          </button>
+        </details>
+
+        <div class="prompt-bridge">
+          <div class="bridge-head">
+            <span><strong>Sem API Key?</strong> Gere grátis em qualquer chat de IA (ChatGPT, Claude, Gemini):</span>
+            <button id="btn-copy-prompt" class="btn btn-ghost" type="button">1. Copiar Prompt</button>
+          </div>
+          <textarea id="json-paste" rows="5" placeholder="2. Cole aqui o JSON que a IA gerou para abrir seu mapa na hora..."></textarea>
+          <div class="bridge-actions">
+            <label class="check-inline">
+              <input id="save-local-repo" type="checkbox" checked />
+              <span>Salvar também em <code>maps/</code> (quando rodando local)</span>
+            </label>
+            <button id="btn-import-json" class="btn btn-accent" type="button">2. Abrir mapa</button>
+          </div>
+        </div>
+
+        <div id="creator-status" class="creator-status hidden"></div>
+      </div>
+    </div>
+  </div>
 
   <script type="module" src="app.js"></script>
 </body>
